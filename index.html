@@ -2225,6 +2225,173 @@ html:not([data-theme]) body::before{opacity:.022}
   filter:drop-shadow(0 1px 1px rgba(var(--sh),.22))}
 
 
+/* ══════════════ أيقونات مجسّمة لمّاعة ══════════════ */
+:root{
+  /* أطراف اللون المميِّز: أفتح للقمّة وأغمق للقاع وحافّة معدنية */
+  /* ٨٦٪ لا ٧٤٪: عند ٧٤٪ تصير قمّة التدرّج أفتح من أن يُقرأ
+     عليها النصّ الكريمي (٤٫١٠:١ — قاسه حارس البكسل). */
+  --ic-top:color-mix(in srgb, var(--champagne) 86%, #fff);
+  --ic-mid:var(--champagne);
+  --ic-bot:color-mix(in srgb, var(--champagne) 80%, #000);
+  --ic-edge:color-mix(in srgb, var(--champagne) 42%, #fff);
+  --ic-deep:color-mix(in srgb, var(--champagne) 58%, #000);
+  /* الهالة من لون الجسم لا من السواد */
+  --ic-halo:color-mix(in srgb, var(--champagne) 42%, transparent);
+}
+
+/* ── القرص الأساس ──
+   يُطبَّق على عنصر svg نفسه: الأيقونة ابنٌ مباشر للزرّ في كل مواضع
+   التطبيق، فلا حاجة إلى وسمٍ جديد ولا إلى لمس المولّدات. */
+.way>svg,#nav a[aria-current="page"]>svg{
+  box-sizing:border-box;border:2px solid transparent;border-radius:13px;
+  background:
+    /* البريق: بقعةٌ في الربع العلويّ */
+    radial-gradient(72% 54% at 30% 16%, rgba(255,255,255,.46), transparent 62%)
+      padding-box,
+    linear-gradient(168deg, var(--ic-top) 0%, var(--ic-mid) 54%, var(--ic-bot) 100%)
+      padding-box,
+    /* الحدّ المعدنيّ: مضيءٌ من أعلى اليسار غائرٌ من أسفل اليمين */
+    linear-gradient(140deg, var(--ic-edge) 0%, var(--ic-mid) 46%,
+                    var(--ic-deep) 100%) border-box;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.42),      /* حافة عليا مضيئة */
+    inset 0 -1.5px 0 rgba(0,0,0,.20),           /* حافة سفلى غائرة */
+    0 1px 2px rgba(var(--sh),.20),              /* ظلّ التماس */
+    0 7px 15px -5px var(--ic-halo);             /* هالةٌ من لون الجسم */
+  overflow:hidden;position:relative;
+}
+/* الخطّ داخل القرص يصير فاتحاً، وله ظلٌّ رفيع فيبدو محفوراً */
+.way>svg{stroke:var(--on-accent)!important;color:var(--on-accent)}
+.way>svg path,.way>svg circle,.way>svg rect,.way>svg line,.way>svg polyline,
+#nav a[aria-current="page"]>svg path,#nav a[aria-current="page"]>svg circle{
+  stroke:var(--on-accent);
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.22))}
+.way>svg path[fill]:not([fill="none"]){fill:var(--on-accent)}
+
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  .way>svg{background:var(--champagne) padding-box,var(--champagne) border-box}
+}
+
+/* ── مداخل التصفّح: خمس بلاطاتٍ لكلٍّ قرصها ── */
+.way svg{width:36px;height:36px;padding:8px;flex:none}
+@media (max-height:720px){ .way svg{width:31px;height:31px;padding:7px;border-radius:11px} }
+@media (max-height:640px){ .way svg{width:28px;height:28px;padding:6px;border-radius:10px} }
+.way{gap:7px}
+/* الضغط: القرص ينضغط ويخفت ظلّه كأنّه دُفع في مكانه */
+.way:active svg{transform:translateY(1px) scale(.94);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),
+             inset 0 -1px 0 rgba(0,0,0,.22),
+             0 1px 3px -1px var(--ic-halo)}
+.way svg{transition:transform var(--t-fast) var(--e-out),
+                    box-shadow var(--t-fast) var(--e-out)}
+
+/* ── شريط التنقّل السفليّ ──
+   ثلاثة أقراصٍ لامعةٍ معاً ضجيج. فالقرص المضيء للقسم القائم وحده،
+   والقرصان الآخران من مادة الصفحة: غائران لا بارزان. */
+#nav a svg{width:34px;height:34px;padding:7.5px;flex:none;
+  box-sizing:border-box;border-radius:12px;border:2px solid transparent;
+  background:linear-gradient(168deg,var(--a2),var(--a3)) padding-box,
+             linear-gradient(140deg,rgba(255,255,255,.7),var(--edge)) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+             inset 0 -1px 2px rgba(var(--sh),.14);
+  stroke:var(--text-3);
+  transition:transform var(--t-fast) var(--e-out),
+             box-shadow var(--t-base) var(--e-out)}
+#nav a[aria-current="page"] svg{background:
+    radial-gradient(72% 54% at 30% 16%, rgba(255,255,255,.46), transparent 62%) padding-box,
+    linear-gradient(168deg,var(--ic-top) 0%,var(--ic-mid) 54%,var(--ic-bot) 100%) padding-box,
+    linear-gradient(140deg,var(--ic-edge),var(--ic-mid) 46%,var(--ic-deep)) border-box;
+  stroke:var(--on-accent);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),
+             inset 0 -1.5px 0 rgba(0,0,0,.20),
+             0 1px 2px rgba(var(--sh),.20),
+             0 8px 17px -5px var(--ic-halo)}
+#nav a:active svg{transform:translateY(1px) scale(.93)}
+#nav a[aria-current="page"]{background:transparent}
+
+/* ── اللمعة العابرة: مرّةً واحدة عند اللمس ──
+   تُحرَّك خلفيةٌ إضافية بـbackground-position لا بعنصرٍ متحرّك:
+   العنصر الزائد فوق svg يحجب الأيقونة، والموضع لا يُعيد التخطيط. */
+@media (prefers-reduced-motion:no-preference){
+  .way svg,#nav a svg,.sendrow .ri,.sendcard .si,.pcall{
+    background-repeat:no-repeat}
+  .way:active svg,#nav a:active svg{animation:icSheen var(--t-slow) var(--e-out) 1}
+}
+@keyframes icSheen{
+  from{filter:brightness(1)}
+  38%{filter:brightness(1.22)}
+  to{filter:brightness(1)}
+}
+
+/* ── أقراص «أرسل لنا» الثلاثة: نفس الصنعة بألوانها ── */
+.sendrow .ri{position:relative;overflow:hidden;
+  border:2px solid transparent;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.34),
+             inset 0 -2px 0 rgba(0,0,0,.22),
+             0 2px 4px rgba(var(--sh),.22),
+             0 9px 20px -7px var(--row-halo,rgba(0,0,0,.25))}
+.sendrow .ri::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(70% 52% at 30% 16%, rgba(255,255,255,.5), transparent 60%);
+  pointer-events:none}
+.sendrow.add .ri{background:linear-gradient(168deg,#2A9A75,#136B4E 52%,#07412E) padding-box,
+  linear-gradient(140deg,#62C9A4,#136B4E 48%,#062A1F) border-box;
+  --row-halo:rgba(19,107,78,.55)}
+.sendrow.rep .ri{background:linear-gradient(168deg,#E0AC55,#C08A2C 52%,#7C5310) padding-box,
+  linear-gradient(140deg,#F4D59A,#C08A2C 48%,#5E3E0A) border-box;
+  --row-halo:rgba(192,138,44,.5)}
+.sendrow.upd .ri{background:linear-gradient(168deg,#39A6AE,#1D7E86 52%,#0D4A50) padding-box,
+  linear-gradient(140deg,#79D2D8,#1D7E86 48%,#093438) border-box;
+  --row-halo:rgba(29,126,134,.5)}
+.sendrow .ri svg{position:relative;z-index:1;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.sendrow:active .ri{transform:translateY(1px) scale(.95)}
+.sendrow .ri{transition:transform var(--t-fast) var(--e-out)}
+
+/* ── قلم «أرسل لنا» وأقراص الإعدادات ── */
+.sendcard .si,.set-row .ic{position:relative;overflow:hidden;
+  border:2px solid transparent;
+  background:radial-gradient(70% 52% at 30% 16%, rgba(255,255,255,.5), transparent 60%) padding-box,
+    linear-gradient(168deg,var(--ic-top),var(--ic-mid) 54%,var(--ic-bot)) padding-box,
+    linear-gradient(140deg,var(--ic-edge),var(--ic-mid) 46%,var(--ic-deep)) border-box;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),
+             inset 0 -1.5px 0 rgba(0,0,0,.2),
+             0 2px 4px rgba(var(--sh),.2),
+             0 8px 17px -6px var(--ic-halo)}
+.sendcard .si svg,.set-row .ic svg{fill:var(--on-accent);stroke:var(--on-accent);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.26))}
+
+/* ── قرص الاتصال في البطاقة: يرتفع عن سطحها ── */
+.pcall{border:2px solid transparent;
+  background:radial-gradient(70% 52% at 30% 16%, rgba(255,255,255,.44), transparent 60%) padding-box,
+    linear-gradient(168deg,var(--ic-top),var(--ic-mid) 54%,var(--ic-bot)) padding-box,
+    linear-gradient(140deg,var(--ic-edge),var(--ic-mid) 46%,var(--ic-deep)) border-box;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),
+             inset 0 -1.5px 0 rgba(0,0,0,.2),
+             0 1px 2px rgba(var(--sh),.2),
+             0 7px 15px -5px var(--ic-halo)}
+.pcall svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.26))}
+
+/* ── زرّ الاتصال الكبير: حدٌّ معدنيّ يرفعه عن السطح ──
+   بـbackground المختصرة لا background-image: الأخيرة لا تحمل كلمتَي
+   padding-box وborder-box، فتُسقط الطبقات ويخرج الزرّ بلا لون —
+   وقد خرج فعلاً شاحباً ونصّه لا يكاد يُرى. */
+.act-call{border:2px solid transparent!important;
+  background:
+    radial-gradient(86% 60% at 50% 4%, rgba(255,255,255,.16), transparent 58%) padding-box,
+    linear-gradient(168deg,var(--ic-top) 0%,var(--ic-mid) 56%,var(--ic-bot) 100%) padding-box,
+    linear-gradient(140deg,var(--ic-edge),var(--ic-mid) 48%,var(--ic-deep)) border-box!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.34),
+             inset 0 -2px 0 rgba(0,0,0,.20),
+             0 2px 4px rgba(var(--sh),.20),
+             0 11px 24px -8px var(--ic-halo)!important}
+.act-call svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
+
+/* ── العلامة في الترويسة: زجاجٌ محدَّب ── */
+.emblem{position:relative;overflow:hidden}
+.emblem::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(78% 52% at 28% 12%, rgba(255,255,255,.4), transparent 58%)}
+
+
 /* احتياطي الخطوط: أول فتح بلا إنترنت يجب أن يُقرأ قبل وصول خطوط الويب */
 body,input,button,textarea,select{
   font-family:"IBM Plex Sans Arabic","Readex Pro","Noto Sans Arabic","Geeza Pro",
@@ -2383,7 +2550,7 @@ const DALEEL_MODE = "site";
 const DATA_URL    = "daleel-data.json";
 const VERSION_URL = DATA_URL;
 const BUILT_V     = "428-00d0de01c1";
-const BUILD_ID    = "ad72ca470b";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
+const BUILD_ID    = "40f2f067cb";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
 
 /* تُربط في bindData() — كانت const قبل الفصل */
 let DATA=null, L=null, D=null, ORGS=null, COUNT=null, KEYS=[];
