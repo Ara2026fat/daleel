@@ -2225,6 +2225,12 @@ html:not([data-theme]) body::before{opacity:.022}
   filter:drop-shadow(0 1px 1px rgba(var(--sh),.22))}
 
 
+/* الاسم الآخر على البطاقة: أصغر من الاسم وأخفت، فلا ينازعه */
+.palias{display:block;font-size:var(--fs-l);font-weight:500;
+  color:var(--champagne);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+
+
 /* ══════════════ أيقونات مجسّمة لمّاعة ══════════════ */
 :root{
   /* أطراف اللون المميِّز: أفتح للقمّة وأغمق للقاع وحافّة معدنية */
@@ -2550,7 +2556,7 @@ const DALEEL_MODE = "site";
 const DATA_URL    = "daleel-data.json";
 const VERSION_URL = DATA_URL;
 const BUILT_V     = "456-27d985fb50";
-const BUILD_ID    = "64fb0e5f41";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
+const BUILD_ID    = "fae06f70c7";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
 
 /* تُربط في bindData() — كانت const قبل الفصل */
 let DATA=null, L=null, D=null, ORGS=null, COUNT=null, KEYS=[];
@@ -2673,7 +2679,7 @@ const T = {
      none:"لا توجد نتائج مطابقة",orgs:"أرقام الجهات",orgsLink:"أرقام الجهات والجمعيات ›",
      via:"رقم الجهة",upd:"آخر تحديث للملصق:",updNone:"تاريخ الملصق غير مذكور",
      report:"الرقم خاطئ؟",reportMsg:(n,p)=>"بلاغ عن رقم في دليل الدعاة:\n"+n+" — "+p+"\nالمشكلة: ",all:"الكل",women:"نساء",more:"عرض المزيد",alt:"رقم بديل محتمل",
-     aka:"ورد أيضاً باسم",res:n=>n+" نتيجة",cnt:n=>n+" داعية",
+     aka:"ورد أيضاً باسم",aka2:"أيضاً",res:n=>n+" نتيجة",cnt:n=>n+" داعية",
      ebOld:"ملصقات 1447هـ",ebExport:"تصدير نسخة محدَّثة",ebCount:n=>n+" محذوف",
      waqf1:"هذا العمل وقفٌ لخدمة الدعوة إلى الله تعالى.",
      waqf2:"نسأل الله أن يجعله خالصًا لوجهه الكريم، وأن ينفع به، وأن يغفر لمن ساهم فيه ولوالديه ولجميع المسلمين.",
@@ -2691,7 +2697,7 @@ const T = {
      none:"No matching results",orgs:"Society numbers",orgsLink:"Societies & organisations ›",
      via:"Society line",upd:"Poster last updated:",updNone:"Poster date not stated",
      report:"Wrong number?",reportMsg:(n,p)=>"Report from the Dawah directory:\n"+n+" — "+p+"\nIssue: ",all:"All",women:"women",more:"Show more",alt:"Possible alternate",
-     aka:"Also listed as",res:n=>n+" results",cnt:n=>n+" preachers",
+     aka:"Also listed as",aka2:"also",res:n=>n+" results",cnt:n=>n+" preachers",
      ebOld:"1447 AH posters",ebExport:"Export updated file",ebCount:n=>n+" removed",
      waqf1:"This work is an endowment (waqf) in the service of calling to Allah.",
      waqf2:"We ask Allah to make it sincerely for His noble countenance, to bring benefit through it, and to forgive whoever contributed to it, their parents, and all Muslims.",
@@ -2864,6 +2870,13 @@ function listBlock(rows, render1){
   return _sel+p+'<div class="grid people-grid enter">'+shown.map(render1).join("")+'</div>';   /* ترقيم واحد فوق القائمة: الاثنان يقتطعان نحو ٥٠ بكسل */
 }
 
+/* أيُّ بديلٍ طابق ما كُتب في البحث؟ */
+function akaHit(d){
+  const q = norm(($("q") ? $("q").value : "") || "");
+  if(!q || !d.aka || !d.aka.length) return "";
+  if(norm(nameOf(d)).includes(q)) return "";   /* الاسم نفسه طابق */
+  return d.aka.find(a => norm(a).includes(q)) || "";
+}
 function chip(d,i){
   const t=T[ui];
   const yr=d.y, stale=yr && yr<1448;
@@ -2871,6 +2884,7 @@ function chip(d,i){
     (EDIT?'<span class="xbtn" data-del="'+d.p+'">'+(DEL.has(d.p)?'↺':'✕')+'</span>':'')+
     '<span class="pflags">'+flagHTML([...new Set(d.l.flatMap(k=>L[k].fl))].slice(0,3))+'</span>'+
     '<span class="pname">'+esc(nameOf(d))+'</span>'+
+    (akaHit(d)?'<span class="palias">'+esc(T[ui].aka2)+': '+esc(akaHit(d))+'</span>':'')+
     (d.w?'<span class="pw">'+t.women+'</span>':'')+
     '<span class="porg">'+esc(orgsOf(d)[0])+(d.o.length>1?' +'+(d.o.length-1):'')+'</span>'+
     (yr?'<span class="pyr'+(stale?' old':'')+'">'+yr+'\u0647\u0640</span>':'')+
