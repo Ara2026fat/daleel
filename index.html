@@ -2555,8 +2555,8 @@ html[data-theme="ink"]{
 const DALEEL_MODE = "site";
 const DATA_URL    = "daleel-data.json";
 const VERSION_URL = DATA_URL;
-const BUILT_V     = "459-aa84869fb8";
-const BUILD_ID    = "fdadd60de2";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
+const BUILT_V     = "459-33381a0fad";
+const BUILD_ID    = "a02df6b4e6";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
 
 /* تُربط في bindData() — كانت const قبل الفصل */
 let DATA=null, L=null, D=null, ORGS=null, COUNT=null, KEYS=[];
@@ -2818,6 +2818,10 @@ function orgLineOf(d){
     if(!ks.length) continue;
     var best=null, bestN=0, bestTie=-1;
     for(var i=0;i<ORGS.length;i++){
+      /* قد يكون رقمُ الجمعية العامّ هو رقمَ أحد دعاتها، فلا يُعرض
+         للرجل رقمُه تحت «رقم الجهة» — سطرٌ لا يضيف شيئاً ويوهم
+         أنهما رقمان. ويُطلب بعده ما يخصّ جهةً أخرى من جهاته. */
+      if(ORGS[i].p===d.p) continue;
       var k=orgKeyOf(ORGS[i].ar);
       if(!k.length) continue;
       if(!k.every(function(w){ return ks.indexOf(w)>=0; })) continue;
@@ -4445,7 +4449,20 @@ function fitOrgs(){
     used += hMax; n += row.length;
   }
   n = Math.max(cols, n);
-  if (n !== ORG_PS && n < kids.length + cols){
+  /* **لا يُصغَّر المقاس بناءً على صفحةٍ ناقصة.**
+
+     كان الشرط يسمح بالتصغير ولو ظهرت البطاقات كلُّها. وآخرُ صفحةٍ
+     أقلُّ بطاقاتٍ من غيرها دائماً، فكان الوصولُ إليها يُنقص المقاس،
+     فتتكاثر الصفحات، فتصير الأخيرةُ أنقصَ، فيُنقص المقاس ثانيةً —
+     دولابٌ لا يقف: ٩ صفحات ← ١٥ ← ٤٣، و**آخرُ الجهات لا يُبلَغ
+     أبداً**. فالجمعيةُ التي تُضاف اليوم تقع آخرَ القائمة، فلا تظهر
+     في التبويب مهما قلّب الباحثُ الصفحات.
+
+     والقياسُ إنما يصحّ حين يفيض المحتوى عن المساحة. فإن وسعها
+     كلَّها فلا شيء يُقاس ولا شيء يُصغَّر. والدفعةُ الأولى سخيّةٌ
+     قصداً (`cols * 8`) ليفيض فيُقاس، فالضبطُ الأوّل سليمٌ كما كان. */
+  if (n >= kids.length) return;
+  if (n !== ORG_PS){
     ORG_PS = n;
     FITTING = true; render(); FITTING = false;
   }
