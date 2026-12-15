@@ -2560,8 +2560,8 @@ html[data-theme="ink"]{
 const DALEEL_MODE = "site";
 const DATA_URL    = "daleel-data.json";
 const VERSION_URL = DATA_URL;
-const BUILT_V     = "459-f61168db55";
-const BUILD_ID    = "1d21aeda87";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
+const BUILT_V     = "459-ee289082c6";
+const BUILD_ID    = "2b44fece41";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
 
 /* تُربط في bindData() — كانت const قبل الفصل */
 let DATA=null, L=null, D=null, ORGS=null, COUNT=null, KEYS=[];
@@ -3138,7 +3138,9 @@ function render(){
 
     '</article>';
     $("sh").onclick=()=>shareList([d]);
-    $("shc").onclick=()=>shareCard([d], nameOf(d));
+    $("shc").onclick=()=>shareCard([d], scTitle([d]));
+  $("shc").onpointerdown=()=>scWarm([d]);
+  scWarm([d]);
   $("cp").onclick=async e=>{
       const b=e.currentTarget;
       try{ await navigator.clipboard.writeText(b.dataset.p); }
@@ -3782,7 +3784,20 @@ const SC_MARK_SVG = "<svg viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" x
       الكرةُ في الدبّوس فوق الكتاب، مرسومةً متجهةً كما في التطبيق،
       فتُعرف البطاقةُ من بعيد.
    ══════════════════════════════════════════════════════════ */
-const SC_W = 1080, SC_H = 1350, SC_MAX = 9;
+const SC_W = 1080, SC_MAX = 9;
+/* **الارتفاع يتبع العدد.** كانت البطاقةُ ١٣٥٠ دائماً: ملصقاً طويلاً
+   يُرسَل فيه رقمٌ واحد، فيبدو في واتساب شريطاً فارغاً. وبطاقةُ
+   الأعمال نِسبتُها عريضةٌ قصيرة، فلتكن كذلك للواحد والاثنين
+   والثلاثة، ولا تطول إلا إذا طال ما فيها. */
+let SC_H = 1350;
+function scHeight(n){
+  if(n <= 1) return 780;   /* يسعُ الاسمَ والفاصلَ والرقمَ واللغةَ والجمعية */
+  if(n === 2) return 800;
+  if(n === 3) return 935;
+  return Math.min(1350, 640 + n * 118);
+}
+/* الترويسةُ تنكمش مع البطاقة القصيرة، وإلا ابتلعت نصفَها */
+function scSmall(){ return SC_H < 1000; }
 const SC_FONT = '"IBM Plex Sans Arabic",system-ui,sans-serif';
 
 /* ألوانُ البطاقة ثابتةٌ لا تتبع لوحةَ المُرسِل: الصورةُ تخرج إلى
@@ -3907,36 +3922,38 @@ async function scBack(c){
 }
 
 async function scHeader(c, title, rtl){
-  const mid = SC_W / 2, t = T[ui];
+  const mid = SC_W / 2, t = T[ui], sm = scSmall();
+  const ms = sm ? 86 : 124, my = sm ? 46 : 74;
   const mk = await scMark();
-  if(mk) c.drawImage(mk, mid - 62, 74, 124, 124);
+  if(mk) c.drawImage(mk, mid - ms / 2, my, ms, ms);
 
   c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
-  c.fillStyle = SC_C.gold; c.font = "600 34px " + SC_FONT;
-  c.fillText(t.sc_foot, mid, 248);
+  c.fillStyle = SC_C.gold; c.font = "600 " + (sm ? 29 : 34) + "px " + SC_FONT;
+  c.fillText(t.sc_foot, mid, sm ? 182 : 248);
 
   /* بطاقةُ الواحد اسمُه فيها كبيرٌ في الجسم، فلا يُعاد في الترويسة
      ولا تُعاد لغاتُه — والتكرارُ في بطاقةٍ صغيرة ثقلٌ لا تأكيد. */
   if(title){
-    c.fillStyle = SC_C.cream; c.font = "600 64px " + SC_FONT;
-    c.fillText(scClip(c, title, SC_W - 180), mid, 338);
-    scDivider(c, 382, 220);
+    c.fillStyle = SC_C.cream; c.font = "600 " + (sm ? 52 : 64) + "px " + SC_FONT;
+    c.fillText(scClip(c, title, SC_W - 180), mid, sm ? 254 : 338);
+    scDivider(c, sm ? 292 : 382, sm ? 190 : 220);
   }else{
-    scDivider(c, 306, 220);
+    scDivider(c, sm ? 224 : 306, sm ? 190 : 220);
   }
 }
 
 function scFooter(c){
   c.save();
   c.strokeStyle = "rgba(240,192,112,.45)"; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(150, SC_H - 118); c.lineTo(SC_W - 150, SC_H - 118); c.stroke();
+  const fy = SC_H - (scSmall() ? 92 : 118);
+  c.beginPath(); c.moveTo(150, fy); c.lineTo(SC_W - 150, fy); c.stroke();
   c.fillStyle = SC_C.gold;
-  c.save(); c.translate(SC_W / 2, SC_H - 118); c.rotate(Math.PI / 4);
+  c.save(); c.translate(SC_W / 2, fy); c.rotate(Math.PI / 4);
   c.fillRect(-6, -6, 12, 12); c.restore();
   const u = (SHARE_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  c.fillStyle = "rgba(255,243,220,.72)"; c.font = "500 30px " + SC_FONT;
+  c.fillStyle = "rgba(255,243,220,.72)"; c.font = "500 " + (scSmall() ? 26 : 30) + "px " + SC_FONT;
   c.textAlign = "center"; c.direction = "ltr";
-  c.fillText(u, SC_W / 2, SC_H - 62);
+  c.fillText(u, SC_W / 2, SC_H - (scSmall() ? 44 : 62));
   c.restore();
 }
 
@@ -3944,6 +3961,7 @@ async function scDraw(list, title){
   await scFonts();
   const rtl = ui === "ar", t = T[ui];
   const cv = document.createElement("canvas");
+  SC_H = scHeight(Math.min(list.length, SC_MAX));
   cv.width = SC_W; cv.height = SC_H;
   const c = cv.getContext("2d");
   c.textBaseline = "alphabetic";
@@ -3956,8 +3974,9 @@ async function scDraw(list, title){
   const X  = rtl ? SC_W - PAD : PAD;
   const XI = rtl ? PAD : SC_W - PAD;
   const al = rtl ? "right" : "left";
-  const top = list.length === 1 ? 356 : 432;
-  let bot = SC_H - 158;
+  const sm = scSmall();
+  const top = list.length === 1 ? (sm ? 262 : 356) : (sm ? 330 : 432);
+  let bot = SC_H - (sm ? 128 : 158);
 
   /* ── بطاقةُ رقمٍ واحد: وجهُ تعريفٍ لا سطرٌ في قائمة ── */
   if(list.length === 1){
@@ -3970,24 +3989,42 @@ async function scDraw(list, title){
     scRound(c, PAD, by0, SC_W - PAD * 2, bh, 30); c.stroke();
     c.restore();
 
-    c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
-    c.fillStyle = SC_C.cream; c.font = "600 78px " + SC_FONT;
-    c.fillText(scClip(c, nameOf(d), SC_W - PAD * 2 - 90), mid, by0 + bh * 0.26);
+    /* **تُرصّ بالقياس لا بنِسَبٍ من ارتفاع اللوح.** النسبةُ تصلح
+       للوحٍ طويل؛ فلمّا قصُرت البطاقة إلى بطاقةِ أعمال تلاصق الاسمُ
+       والرقم وابتُلع الفاصلُ بينهما. فتُقاس الأسطرُ أوّلاً ثم
+       تُوسَّط كتلتُها، فتتنفّس مهما قصُر اللوح. */
+    const fN = sm ? 62 : 78, fP = sm ? 72 : 88;
+    const fL = sm ? 30 : 36, fO = sm ? 27 : 32;
+    const gp = sm ? 20 : 28, dv = sm ? 30 : 40;
+    const langs = d.l.map(k => (L[k] || {})[ui] || k).join(" · ");
+    const parts = [["n", fN], ["d", dv], ["p", fP]];
+    if(langs) parts.push(["l", fL]);
+    if(org)   parts.push(["o", fO]);
+    const tall = parts.reduce((a2, q) => a2 + q[1], 0) + gp * (parts.length - 1);
+    let y = by0 + Math.round((bh - tall) / 2);
 
-    scDivider(c, by0 + bh * 0.36, 150);
+    parts.forEach((q, k) => {
+      c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
+      const wide = SC_W - PAD * 2 - 90;
+      if(q[0] === "n"){
+        c.fillStyle = SC_C.cream; c.font = "600 " + fN + "px " + SC_FONT;
+        c.fillText(scClip(c, nameOf(d), wide), mid, y + fN);
+      }else if(q[0] === "d"){
+        scDivider(c, y + dv / 2, sm ? 130 : 150);
+      }else if(q[0] === "p"){
+        c.fillStyle = SC_C.gold; c.font = "600 " + fP + "px " + SC_FONT;
+        const w = c.measureText(fmt(d.p)).width;
+        scNum(c, fmt(d.p), mid - w / 2, y + fP);
+      }else if(q[0] === "l"){
+        c.fillStyle = SC_C.dim; c.font = "400 " + fL + "px " + SC_FONT;
+        c.fillText(scClip(c, langs, wide), mid, y + fL);
+      }else{
+        c.fillStyle = "rgba(240,192,112,.78)"; c.font = "500 " + fO + "px " + SC_FONT;
+        c.fillText(scClip(c, org, wide), mid, y + fO);
+      }
+      y += q[1] + gp;
+    });
 
-    c.fillStyle = SC_C.gold; c.font = "600 88px " + SC_FONT;
-    const w = c.measureText(fmt(d.p)).width;
-    scNum(c, fmt(d.p), mid - w / 2, by0 + bh * 0.57);
-
-    c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
-    c.fillStyle = SC_C.dim; c.font = "400 36px " + SC_FONT;
-    c.fillText(scClip(c, d.l.map(k => (L[k] || {})[ui] || k).join(" · "),
-                      SC_W - PAD * 2 - 90), mid, by0 + bh * 0.72);
-    if(org){
-      c.fillStyle = "rgba(240,192,112,.78)"; c.font = "500 32px " + SC_FONT;
-      c.fillText(scClip(c, org, SC_W - PAD * 2 - 90), mid, by0 + bh * 0.86);
-    }
     return new Promise(res => cv.toBlob(res, "image/png"));
   }
 
@@ -4052,24 +4089,54 @@ async function scDraw(list, title){
   return new Promise(res => cv.toBlob(res, "image/png"));
 }
 
-async function shareCard(list, title){
-  const t = T[ui];
-  if(!list || !list.length) return;
-  toast(t.sc_wait);
-  let blob = null;
-  try{ blob = await scDraw(list, title || t.sc_head); }catch(e){}
-  if(!blob){ toast(t.sc_fail); openWA(shareLines(list)); return; }
+/* ══════════════════════════════════════════════════════════
+   الإرسال — ولماذا تُجهَّز الصورةُ قبل الضغط
 
+   لا تُرسَل صورةٌ إلى واتساب من صفحة ويب برابط: `wa.me` لا يحمل
+   إلا نصّاً. والطريقُ الوحيد `navigator.share` بالملفات، وهي تفتح
+   ورقةَ المشاركة وفيها واتساب أوّلَ خيار.
+
+   **وهذه الورقةُ لا تُفتح إلا من لمسةٍ حيّة.** والرسمُ يستغرق
+   جهوزَ الخطّ وتحميلَ العلامة وضغطَ الـPNG — فينقضي إذنُ اللمسة
+   أثناءه، فتُرفض المشاركةُ ويسقط الأمرُ إلى التنزيل والنصّ. وهذا
+   ما كان يحدث: يضغط «بطاقة» فلا يُفتح واتساب.
+
+   فالصورةُ تُجهَّز **قبل** الضغط — حين تُفتح صفحةُ الداعية، وحين
+   تلامس الإصبعُ الزرّ — وتُحفظ. فإذا ضُغط الزرّ كانت جاهزةً،
+   فتُستدعى المشاركةُ في اللمسة نفسِها وتُفتح الورقة.
+   ══════════════════════════════════════════════════════════ */
+function scKey(list){ return list.map(d => d.p).join(","); }
+let _scHot = null;
+
+function scWarm(list, title){
+  if(!list || !list.length) return;
+  const k = scKey(list);
+  if(_scHot && _scHot.k === k) return;
+  const slot = { k: k, blob: null };
+  _scHot = slot;
+  scDraw(list, title || scTitle(list))
+    .then(b => { if(_scHot === slot) slot.blob = b; })
+    .catch(() => {});
+}
+
+function scSend(blob, list){
+  const t = T[ui];
+  if(!blob){ toast(t.sc_fail); openWA(shareLines(list)); return; }
   const file = new File([blob], "daleel.png", { type: "image/png" });
   try{
     if(navigator.canShare && navigator.canShare({ files: [file] })){
-      await navigator.share({ files: [file], text: shareLines(list) });
+      navigator.share({ files: [file], text: shareLines(list) })
+        .catch(e => { if(!e || e.name !== "AbortError") scFallback(blob, list); });
       return;
     }
-  }catch(e){ if(e && e.name === "AbortError") return; }
+  }catch(e){}
+  scFallback(blob, list);
+}
 
-  /* لا مشاركةَ بالملفات: تنزل الصورةُ ويُفتح واتساب بالنصّ، فلا
-     يخرج المُرسِل بلا شيء. */
+/* لا مشاركةَ بالملفات (حاسبٌ غالباً): تنزل الصورةُ ويُفتح واتساب
+   بالنصّ، فلا يخرج المُرسِل بلا شيء. */
+function scFallback(blob, list){
+  const t = T[ui];
   try{
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "daleel.png";
@@ -4078,6 +4145,20 @@ async function shareCard(list, title){
     toast(t.sc_saved);
   }catch(e){ toast(t.sc_fail); }
   openWA(shareLines(list));
+}
+
+/* غيرُ async قصداً: `await` قبل المشاركة يُسقط إذنَ اللمسة */
+function shareCard(list, title){
+  const t = T[ui];
+  if(!list || !list.length) return;
+  if(_scHot && _scHot.k === scKey(list) && _scHot.blob){
+    scSend(_scHot.blob, list);
+    return;
+  }
+  toast(t.sc_wait);
+  scDraw(list, title || t.sc_head)
+    .then(b => scSend(b, list))
+    .catch(() => { toast(t.sc_fail); openWA(shareLines(list)); });
 }
 
 /* عنوانُ البطاقة: إن اتّفق المختارون على لغةٍ واحدة فهي العنوان،
@@ -4138,6 +4219,7 @@ function paintPicks(){
     c.classList.toggle("picked", !!d && PICK.has(d.p));
   });
   const sb=$("selBtn"); if(sb) sb.classList.toggle("on",picking);
+  if(PICK.size) scWarm([...PICK].map(p=>D.find(d=>d.p===p)).filter(Boolean));
 }
 
 function setPicking(on){
