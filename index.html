@@ -2513,6 +2513,11 @@ html[data-theme="ink"]{
 .swp.t-sand::after{background:#7E4310}
 .swp.t-ink{background:#091730;box-shadow:inset 0 0 0 1px rgba(237,241,250,.18)}
 .swp.t-ink::after{background:#F0C070}
+
+/* زرُّ البطاقة: ثالثُ أزرار صفحة الداعية، فلا يزاحم الاتصال */
+.act-card{background:var(--glass-2);border:1px solid var(--edge-lit);color:var(--text)}
+.act-card[disabled]{opacity:.55}
+
 </style>
 </head>
 <body data-stage="home" class="booting">
@@ -2555,8 +2560,8 @@ html[data-theme="ink"]{
 const DALEEL_MODE = "site";
 const DATA_URL    = "daleel-data.json";
 const VERSION_URL = DATA_URL;
-const BUILT_V     = "459-33381a0fad";
-const BUILD_ID    = "a02df6b4e6";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
+const BUILT_V     = "459-550f4c83a5";
+const BUILD_ID    = "dc17082df5";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
 
 /* تُربط في bindData() — كانت const قبل الفصل */
 let DATA=null, L=null, D=null, ORGS=null, COUNT=null, KEYS=[];
@@ -2670,7 +2675,7 @@ const T = {
  ar:{title:"دليل أرقام دعاة الإسلام",tag:"تواصل مع داعية بلغتك",
      search:"ابحث بلغة أو اسم أو رقم",searchIn:l=>"ابحث داخل "+l,
      home:"اختر اللغة",homeCity:"اختر المدينة",homeReg:"اختر المنطقة",citiesWord:"مدينة",homeCont:"اختر القارة",
-     tabNat:"الجنسيات",tabCity:"المناطق",tabOrg:"الجهات",tabYear:"التحديثات",orgCount:n=>n+" جهة",pageOf:(a,b,t)=>"صفحة "+a+" من "+b+" · "+t+" سجلاً",settings:"الإعدادات",su_navSend:"أرسل لنا",su_sendSub:"بلّغ عن رقم · إضافة أرقام · طلب تحديث",su_sendTitle:"أرسل لنا",su_sendLead:"الدليل لا يُضاف إليه مباشرةً. تصلنا رسالتك على الواتساب، فنراجعها ثم تظهر في الدليل بإذن الله.",su_sAdd:"إضافة رقم",su_sAddSub:"أرقام جديدة من ملصق أو جهة",su_sRep:"بلاغ عن رقم",su_sRepSub:"رقم مغلق أو خطأ أو تغيّر صاحبه",su_sUpd:"طلب تحديث",su_sUpdSub:"تغيير في لغة أو جهة أو اسم",su_sendNote:"كلّما كانت البيانات أوضح كان إدخالها أسرع. وإن كان معك ملصقٌ فأرسل صورته، فهو أدقّ من الكتابة.",su_mAdd:"إضافة رقم إلى دليل أرقام دعاة الإسلام\n\nالاسم:\nالرقم:\nاللغة أو اللغات:\nالجهة:\nالمدينة:\nالنوع (داعية / مترجم / جمعية):",su_mRep:"بلاغ عن رقم في دليل أرقام دعاة الإسلام\n\nالاسم:\nالرقم:\nالمشكلة (مغلق / خطأ / تغيّر صاحبه):",su_mUpd:"طلب تحديث في دليل أرقام دعاة الإسلام\n\nالاسم:\nالرقم:\nالتغيير المطلوب:",tabCh:"قنوات",chT:"قنوات دعوية بلغات العالم",chLead:"قنوات تليجرام للتعريف بالإسلام وتعليم المسلمين — اختر لغة من تريد دعوته.",orbHint:"المس اسماً ليأتي إلى المركز · والمركز يفتح الموقع",badgeNew:"جديد",abT0:"الفضل",abTz:"التذكير",h2T:"لا تحتاج إلا أن تَصِل",h2L:"لا عِلمًا واسعًا ولا لسانًا فصيحًا — يكفي أن توصله بمن يفهم لغته.",h3T:"الدليل في سطور",h3L:"أرقام دعاة ومترجمين في السعودية يتحدثون لغات الجاليات، مرتَّبة حسب جنسية العامل ومدينته.",h4T:"بين يديك الآن",h4L:"خطواتٌ يسيرة تصلك بمن تريد، ثم أمانةٌ في عنقك أن تدلّ عليه.",endT:"فكن أنت السبب",endP:"أرسله إلى من حولك — إلى زميلك في العمل، وإلى إمام مسجدك، وإلى مجموعاتك. فمن دلّ عليه فله مثل أجر من انتفع به.",endBtn:"أرسل الدليل لمن تعرف",abT3b:"الاستخدام",dwH:"خيرُ ما تُنفق فيه العمر",dwLede:"ليس في العمل أبقى أثرًا من أن تكون سببًا في هداية إنسان.",aya1:"وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ",aya1s:"فصّلت ٣٣",aya2:"ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ",aya2s:"النحل ١٢٥",hd1:"فَوَاللَّهِ لَأَنْ يَهْدِيَ اللَّهُ بِكَ رَجُلًا وَاحِدًا خَيْرٌ لَكَ مِنْ حُمْرِ النَّعَمِ",hd1s:"رواه البخاري ومسلم — من حديث سهل بن سعد رضي الله عنه",hd2:"مَنْ دَلَّ عَلَىٰ خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ",hd2s:"رواه مسلم — من حديث أبي مسعود الأنصاري رضي الله عنه",dwP1:"حولك ملايين من الوافدين، جاؤوا لطلب الرزق، وكثيرٌ منهم لم يجد في عمره كلِّه من يخاطبه بلسانه عن الإسلام.",dwP2:"والدعوة لا تحتاج منك عِلمًا واسعًا ولا لسانًا فصيحًا — يكفي أن <b>تصل بينه وبين داعية يفهم لغته</b>. فأنت الدالّ على الخير، ولك مثل أجر فاعله.",dwP3:"هذا الدليل وُضع ليكون هذه الوصلة: تختار جنسيته، فتجد من يكلّمه بلغته، وتتصل أو ترسل الرقم بضغطة واحدة.",resPh:"أرقام",resSi:"مواقع",resBk:"كتب ومواد",orgWhats:"واتساب",orgCall:"اتصال",wayLang:"اللغات",langsHead:"اختر اللغة",langOf:"دعاة ومترجمون بهذه اللغة",sThemeH:"تُحفظ في هذا الجهاز",shT:"شارك الدليل",shS:"أرسله لزميل أو صديق عبر واتساب",shMsg:"دليل أرقام دعاة الإسلام — أرقام دعاة ومترجمين في السعودية يتحدثون لغات الجاليات، مرتَّبة حسب الجنسية والمدينة.\n\nتختار جنسية العامل فتجد من يكلّمه بلغته، وتتصل بضغطة واحدة.\n\n",sStats:"الدليل بالأرقام",stDaee:"داعياً",stLang:"لغة",stNat:"جنسية",stCity:"مدينة",sVerH:"تتحدّث تلقائياً عند نشر نسخة جديدة",sBuild:"نسخة الواجهة",sBuildH:"رقم البناء — يُعرف به أنّ الرفع وصل",sEditOpen:"إضافة وتعديل واستيراد وتصدير",sEditHint2:"أدوات القائمين تُفتح بإضافة ?edit إلى الرابط.",waqf1:"هذا العمل وقفٌ لخدمة الدعوة إلى الله تعالى.",waqf2:"نسأل الله أن يجعله خالصًا لوجهه الكريم، وأن ينفع به، وأن يغفر لمن ساهم فيه ولوالديه ولجميع المسلمين.",tabLook:"المظهر",tabView:"العرض",tabInfo:"معلومات",abT1:"ما هو",abT2:"هدفه",abT3:"كيف تستفيد",abT4:"التحديث",admT1:"السجلات",admT2:"بناء",admT3:"استيراد",admT4:"تصدير",bldT:"بناء منطقة كاملة",bldH:"منطقة ← مدينة ← دعاة. الجنسية تُشتق من اللغة تلقائياً.",bs1:"المنطقة",bs2:"المدينة",bs3:"الدعاة",bNewReg:"+ منطقة جديدة",bNewCity:"+ مدينة جديدة",bRegAr:"اسم المنطقة بالعربية",bRegEn:"Region name in English",bCityAr:"اسم المدينة بالعربية",bCityEn:"City name in English",bCreate:"إنشاء",bNext:"التالي",bBack:"رجوع",bFinish:"إنهاء",bAddOne:"إضافة داعية",bIn:"في",bCount:"دعاة مضافون",bNatOf:"الجنسيات المستنتجة",bNoLang:"اختر لغة واحدة على الأقل",bDone:"تمّ. راجع «تصدير» لنشر التحديث.",bEmpty:"لم تُضف مدن بعد",nlT:"لغة أو جنسية جديدة",nlH:"إن لم تجد لغة الداعي أو جنسيته في القوائم، أضفها هنا مرة واحدة فتظهر بعدها في كل النماذج.",nlLang:"لغة جديدة",nlNat:"جنسية جديدة",nlLangAr:"اسم اللغة بالعربية",nlLangEn:"Language name in English",nlGlyph:"كلمة بحروف اللغة (اختياري)",nlNatAr:"اسم الدولة بالعربية",nlNatEn:"Country name in English",nlPickLang:"لغات هذه الجنسية (اختر واحدة فأكثر)",nlAdd:"إضافة",nlOkL:"أُضيفت اللغة",nlOkN:"أُضيفت الجنسية",share:"إرسال",shareOne:"إرسال الرقم",select:"تحديد",selDone:"إنهاء التحديد",selCount:"محدَّد",selSend:"إرسال",selClear:"مسح",shareHead:"أرقام دعاة ومترجمين",shareFoot:"من دليل أرقام دعاة الإسلام",resTitle2:"مواد دعوية",resPhones2:"أرقام لطلب المواد",resSites2:"مواقع تعريفية",resNamed2:"كتب ومواد متوفرة",admTitle:"لوحة التحكم",admHint:"التعديلات تُحفظ في هذا الجهاز ولا تمس الملف الأصلي حتى تُصدِّرها.",admTotal:"الإجمالي",admAdded:"مضاف",admDeleted:"محذوف",admAdd:"إضافة داعية",admEditT:"تعديل السجلات",admEditH:"ابحث بالاسم أو الرقم، ثم عدِّل أو احذف.",admLocal:"الحذف والتعديل يبقيان في جهازك حتى تُصدِّر الملف وترفعه. وإن حذفتَ التطبيق قبل ذلك ضاعا.",admFind:"ابحث في السجلات",srcAll:"الكل",srcP:"ملصقاتنا",srcU:"تحديث ١٤٤٨",srcB:"في المصدرين",srcLbl:"المصدر",admEdit:"تعديل",admDel:"حذف",admUndo:"تراجع",admImpT:"استيراد دفعة",admImpH:"ملف JSON من قائم آخر أو من ملصق جديد. الدمج بالرقم: الرقم الجديد يُضاف، والموجود يُحدَّث، والمتعارض يُوسم ولا يُخمَّن.",admExpT:"تصدير ونشر",admExpH:"ينزّل daleel-data.json جاهزاً باسمه. ارفعه فوق القديم في المستودع وحده.",noteT:"ماذا أُضيف في هذا التحديث؟",noteH:"يظهر للناس في إشعار التحديث — مثل: أُضيفت أرقام دعوة الشفا بالرياض",admExp:"تصدير نسخة محدَّثة",impNew:"جديد",impUpd:"محدَّث",impSame:"بلا تغيير",impBad:"مرفوض",impConf:"متعارض ومُوسَم",impErr:"تعذّرت قراءة الملف",fSaveEdit:"حفظ التعديل",fCity:"المدينة (اختياري)",navDir:"الدليل",navAbout:"عن الدليل",navSet:"الإعدادات",sLang:"لغة الواجهة",sAbout:"عن الدليل",sVer:"نسخة البيانات",sWays:"طرق أخرى للتصفّح",instT:"تثبيت التطبيق",instS:"يفتح من شاشتك مباشرة ويعمل بلا إنترنت",instDone:"مثبَّت على هذا الجهاز",instNow:"تثبيت",instIosT:"للتثبيت على آيفون",instMacT:"للتثبيت على ماك",instMac:"من شريط سفاري اضغط زر المشاركة، ثم اختر «إضافة إلى Dock».",instNoMac:"غير مثبَّت — اضغط لمعرفة طريقة التثبيت على ماك",instOtherT:"التثبيت غير مدعوم في هذا المتصفح",instOther:"افتح الدليل في كروم أو إيدج ليظهر لك زر التثبيت. ويمكنك حفظ الرابط في المفضلة على أي حال.",instNoOther:"غير مثبَّت — اضغط لمعرفة كيف",instIos:"اضغط زر المشاركة في أسفل سفاري، ثم اختر «إضافة إلى الشاشة الرئيسية».",instLater:"لاحقاً",instBan:"ثبّت الدليل على شاشتك",instDoneBtn:"تم",instYes:"مثبَّت",instNo:"غير مثبَّت",instYesS:"الدليل مثبَّت على هذا الجهاز ويعمل بلا إنترنت",instNoS:"غير مثبَّت — اضغط للتثبيت على شاشتك",instNoIos:"غير مثبَّت — اضغط لمعرفة طريقة التثبيت على آيفون",aboutSub:"المشروع ورسالته",sAboutSub:"ما هو الدليل وكيف تستفيد منه",wayReg:"المناطق",wayRegS:"المدن القريبة منك",wayOrg:"الجهات",wayOrgS:"الجمعيات ومكاتب الدعوة",wayYear:"سنة الملصق",wayYearS:"أحدث التحديثات",wayRes:"مواد دعوية",wayResS:"كتب ومواقع وأرقام",sMain:"التطبيق",sTheme:"المظهر",sPerPage:"بطاقات لكل صفحة",sAuto:"تلقائي",sAutoHint:n=>"التلقائي يختار الآن "+n+" حسب عرض شاشتك",sEdit:"أدوات القائمين",sAdd:"إضافة داعية",sEditHint:"لفتح أدوات التحرير أضف ?edit إلى الرابط",fName:"الاسم",fPhone:"الجوال (10 خانات)",fOrg:"الجهة (اختياري)",fOrgDefault:"إضافة يدوية",fWomen:"داعية للنساء",fLangs:"اللغات (اختر واحدة فأكثر)",fSave:"حفظ",eName:"اكتب الاسم",ePhone:"الرقم يجب أن يكون 10 خانات ويبدأ بـ 0",eDup:"هذا الرقم موجود أصلاً",eLang:"اختر لغة واحدة على الأقل",homeYear:"اختر سنة الملصق الهجرية",yearOf:" — سنة الملصق",noDate:"بلا تاريخ",stLang:"لغة",stOrg:"جهة",stWomen:"داعية",stFlag:"تنبيه",resTitle:"مواد دعوية",resLink:"مواد دعوية وكتب ومواقع ›",
+     tabNat:"الجنسيات",tabCity:"المناطق",tabOrg:"الجهات",tabYear:"التحديثات",orgCount:n=>n+" جهة",pageOf:(a,b,t)=>"صفحة "+a+" من "+b+" · "+t+" سجلاً",settings:"الإعدادات",su_navSend:"أرسل لنا",su_sendSub:"بلّغ عن رقم · إضافة أرقام · طلب تحديث",su_sendTitle:"أرسل لنا",su_sendLead:"الدليل لا يُضاف إليه مباشرةً. تصلنا رسالتك على الواتساب، فنراجعها ثم تظهر في الدليل بإذن الله.",su_sAdd:"إضافة رقم",su_sAddSub:"أرقام جديدة من ملصق أو جهة",su_sRep:"بلاغ عن رقم",su_sRepSub:"رقم مغلق أو خطأ أو تغيّر صاحبه",su_sUpd:"طلب تحديث",su_sUpdSub:"تغيير في لغة أو جهة أو اسم",su_sendNote:"كلّما كانت البيانات أوضح كان إدخالها أسرع. وإن كان معك ملصقٌ فأرسل صورته، فهو أدقّ من الكتابة.",su_mAdd:"إضافة رقم إلى دليل أرقام دعاة الإسلام\n\nالاسم:\nالرقم:\nاللغة أو اللغات:\nالجهة:\nالمدينة:\nالنوع (داعية / مترجم / جمعية):",su_mRep:"بلاغ عن رقم في دليل أرقام دعاة الإسلام\n\nالاسم:\nالرقم:\nالمشكلة (مغلق / خطأ / تغيّر صاحبه):",su_mUpd:"طلب تحديث في دليل أرقام دعاة الإسلام\n\nالاسم:\nالرقم:\nالتغيير المطلوب:",tabCh:"قنوات",chT:"قنوات دعوية بلغات العالم",chLead:"قنوات تليجرام للتعريف بالإسلام وتعليم المسلمين — اختر لغة من تريد دعوته.",orbHint:"المس اسماً ليأتي إلى المركز · والمركز يفتح الموقع",badgeNew:"جديد",abT0:"الفضل",abTz:"التذكير",h2T:"لا تحتاج إلا أن تَصِل",h2L:"لا عِلمًا واسعًا ولا لسانًا فصيحًا — يكفي أن توصله بمن يفهم لغته.",h3T:"الدليل في سطور",h3L:"أرقام دعاة ومترجمين في السعودية يتحدثون لغات الجاليات، مرتَّبة حسب جنسية العامل ومدينته.",h4T:"بين يديك الآن",h4L:"خطواتٌ يسيرة تصلك بمن تريد، ثم أمانةٌ في عنقك أن تدلّ عليه.",endT:"فكن أنت السبب",endP:"أرسله إلى من حولك — إلى زميلك في العمل، وإلى إمام مسجدك، وإلى مجموعاتك. فمن دلّ عليه فله مثل أجر من انتفع به.",endBtn:"أرسل الدليل لمن تعرف",abT3b:"الاستخدام",dwH:"خيرُ ما تُنفق فيه العمر",dwLede:"ليس في العمل أبقى أثرًا من أن تكون سببًا في هداية إنسان.",aya1:"وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ",aya1s:"فصّلت ٣٣",aya2:"ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ",aya2s:"النحل ١٢٥",hd1:"فَوَاللَّهِ لَأَنْ يَهْدِيَ اللَّهُ بِكَ رَجُلًا وَاحِدًا خَيْرٌ لَكَ مِنْ حُمْرِ النَّعَمِ",hd1s:"رواه البخاري ومسلم — من حديث سهل بن سعد رضي الله عنه",hd2:"مَنْ دَلَّ عَلَىٰ خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ",hd2s:"رواه مسلم — من حديث أبي مسعود الأنصاري رضي الله عنه",dwP1:"حولك ملايين من الوافدين، جاؤوا لطلب الرزق، وكثيرٌ منهم لم يجد في عمره كلِّه من يخاطبه بلسانه عن الإسلام.",dwP2:"والدعوة لا تحتاج منك عِلمًا واسعًا ولا لسانًا فصيحًا — يكفي أن <b>تصل بينه وبين داعية يفهم لغته</b>. فأنت الدالّ على الخير، ولك مثل أجر فاعله.",dwP3:"هذا الدليل وُضع ليكون هذه الوصلة: تختار جنسيته، فتجد من يكلّمه بلغته، وتتصل أو ترسل الرقم بضغطة واحدة.",resPh:"أرقام",resSi:"مواقع",resBk:"كتب ومواد",orgWhats:"واتساب",orgCall:"اتصال",wayLang:"اللغات",langsHead:"اختر اللغة",langOf:"دعاة ومترجمون بهذه اللغة",sThemeH:"تُحفظ في هذا الجهاز",shT:"شارك الدليل",shS:"أرسله لزميل أو صديق عبر واتساب",shMsg:"دليل أرقام دعاة الإسلام — أرقام دعاة ومترجمين في السعودية يتحدثون لغات الجاليات، مرتَّبة حسب الجنسية والمدينة.\n\nتختار جنسية العامل فتجد من يكلّمه بلغته، وتتصل بضغطة واحدة.\n\n",sStats:"الدليل بالأرقام",stDaee:"داعياً",stLang:"لغة",stNat:"جنسية",stCity:"مدينة",sVerH:"تتحدّث تلقائياً عند نشر نسخة جديدة",sBuild:"نسخة الواجهة",sBuildH:"رقم البناء — يُعرف به أنّ الرفع وصل",sEditOpen:"إضافة وتعديل واستيراد وتصدير",sEditHint2:"أدوات القائمين تُفتح بإضافة ?edit إلى الرابط.",waqf1:"هذا العمل وقفٌ لخدمة الدعوة إلى الله تعالى.",waqf2:"نسأل الله أن يجعله خالصًا لوجهه الكريم، وأن ينفع به، وأن يغفر لمن ساهم فيه ولوالديه ولجميع المسلمين.",tabLook:"المظهر",tabView:"العرض",tabInfo:"معلومات",abT1:"ما هو",abT2:"هدفه",abT3:"كيف تستفيد",abT4:"التحديث",admT1:"السجلات",admT2:"بناء",admT3:"استيراد",admT4:"تصدير",bldT:"بناء منطقة كاملة",bldH:"منطقة ← مدينة ← دعاة. الجنسية تُشتق من اللغة تلقائياً.",bs1:"المنطقة",bs2:"المدينة",bs3:"الدعاة",bNewReg:"+ منطقة جديدة",bNewCity:"+ مدينة جديدة",bRegAr:"اسم المنطقة بالعربية",bRegEn:"Region name in English",bCityAr:"اسم المدينة بالعربية",bCityEn:"City name in English",bCreate:"إنشاء",bNext:"التالي",bBack:"رجوع",bFinish:"إنهاء",bAddOne:"إضافة داعية",bIn:"في",bCount:"دعاة مضافون",bNatOf:"الجنسيات المستنتجة",bNoLang:"اختر لغة واحدة على الأقل",bDone:"تمّ. راجع «تصدير» لنشر التحديث.",bEmpty:"لم تُضف مدن بعد",nlT:"لغة أو جنسية جديدة",nlH:"إن لم تجد لغة الداعي أو جنسيته في القوائم، أضفها هنا مرة واحدة فتظهر بعدها في كل النماذج.",nlLang:"لغة جديدة",nlNat:"جنسية جديدة",nlLangAr:"اسم اللغة بالعربية",nlLangEn:"Language name in English",nlGlyph:"كلمة بحروف اللغة (اختياري)",nlNatAr:"اسم الدولة بالعربية",nlNatEn:"Country name in English",nlPickLang:"لغات هذه الجنسية (اختر واحدة فأكثر)",nlAdd:"إضافة",nlOkL:"أُضيفت اللغة",nlOkN:"أُضيفت الجنسية",share:"إرسال",shareOne:"إرسال الرقم",sc_btn:"بطاقة",sc_card:"إرسال بطاقة",sc_head:"أرقام دعاة ومترجمين",sc_foot:"دليل أرقام دعاة الإسلام",sc_more:"آخرون في الدليل",sc_wait:"جارٍ تجهيز البطاقة…",sc_saved:"حُفظت البطاقة في جهازك",sc_fail:"تعذّر تجهيز البطاقة",select:"تحديد",selDone:"إنهاء التحديد",selCount:"محدَّد",selSend:"إرسال",selClear:"مسح",shareHead:"أرقام دعاة ومترجمين",shareFoot:"من دليل أرقام دعاة الإسلام",resTitle2:"مواد دعوية",resPhones2:"أرقام لطلب المواد",resSites2:"مواقع تعريفية",resNamed2:"كتب ومواد متوفرة",admTitle:"لوحة التحكم",admHint:"التعديلات تُحفظ في هذا الجهاز ولا تمس الملف الأصلي حتى تُصدِّرها.",admTotal:"الإجمالي",admAdded:"مضاف",admDeleted:"محذوف",admAdd:"إضافة داعية",admEditT:"تعديل السجلات",admEditH:"ابحث بالاسم أو الرقم، ثم عدِّل أو احذف.",admLocal:"الحذف والتعديل يبقيان في جهازك حتى تُصدِّر الملف وترفعه. وإن حذفتَ التطبيق قبل ذلك ضاعا.",admFind:"ابحث في السجلات",srcAll:"الكل",srcP:"ملصقاتنا",srcU:"تحديث ١٤٤٨",srcB:"في المصدرين",srcLbl:"المصدر",admEdit:"تعديل",admDel:"حذف",admUndo:"تراجع",admImpT:"استيراد دفعة",admImpH:"ملف JSON من قائم آخر أو من ملصق جديد. الدمج بالرقم: الرقم الجديد يُضاف، والموجود يُحدَّث، والمتعارض يُوسم ولا يُخمَّن.",admExpT:"تصدير ونشر",admExpH:"ينزّل daleel-data.json جاهزاً باسمه. ارفعه فوق القديم في المستودع وحده.",noteT:"ماذا أُضيف في هذا التحديث؟",noteH:"يظهر للناس في إشعار التحديث — مثل: أُضيفت أرقام دعوة الشفا بالرياض",admExp:"تصدير نسخة محدَّثة",impNew:"جديد",impUpd:"محدَّث",impSame:"بلا تغيير",impBad:"مرفوض",impConf:"متعارض ومُوسَم",impErr:"تعذّرت قراءة الملف",fSaveEdit:"حفظ التعديل",fCity:"المدينة (اختياري)",navDir:"الدليل",navAbout:"عن الدليل",navSet:"الإعدادات",sLang:"لغة الواجهة",sAbout:"عن الدليل",sVer:"نسخة البيانات",sWays:"طرق أخرى للتصفّح",instT:"تثبيت التطبيق",instS:"يفتح من شاشتك مباشرة ويعمل بلا إنترنت",instDone:"مثبَّت على هذا الجهاز",instNow:"تثبيت",instIosT:"للتثبيت على آيفون",instMacT:"للتثبيت على ماك",instMac:"من شريط سفاري اضغط زر المشاركة، ثم اختر «إضافة إلى Dock».",instNoMac:"غير مثبَّت — اضغط لمعرفة طريقة التثبيت على ماك",instOtherT:"التثبيت غير مدعوم في هذا المتصفح",instOther:"افتح الدليل في كروم أو إيدج ليظهر لك زر التثبيت. ويمكنك حفظ الرابط في المفضلة على أي حال.",instNoOther:"غير مثبَّت — اضغط لمعرفة كيف",instIos:"اضغط زر المشاركة في أسفل سفاري، ثم اختر «إضافة إلى الشاشة الرئيسية».",instLater:"لاحقاً",instBan:"ثبّت الدليل على شاشتك",instDoneBtn:"تم",instYes:"مثبَّت",instNo:"غير مثبَّت",instYesS:"الدليل مثبَّت على هذا الجهاز ويعمل بلا إنترنت",instNoS:"غير مثبَّت — اضغط للتثبيت على شاشتك",instNoIos:"غير مثبَّت — اضغط لمعرفة طريقة التثبيت على آيفون",aboutSub:"المشروع ورسالته",sAboutSub:"ما هو الدليل وكيف تستفيد منه",wayReg:"المناطق",wayRegS:"المدن القريبة منك",wayOrg:"الجهات",wayOrgS:"الجمعيات ومكاتب الدعوة",wayYear:"سنة الملصق",wayYearS:"أحدث التحديثات",wayRes:"مواد دعوية",wayResS:"كتب ومواقع وأرقام",sMain:"التطبيق",sTheme:"المظهر",sPerPage:"بطاقات لكل صفحة",sAuto:"تلقائي",sAutoHint:n=>"التلقائي يختار الآن "+n+" حسب عرض شاشتك",sEdit:"أدوات القائمين",sAdd:"إضافة داعية",sEditHint:"لفتح أدوات التحرير أضف ?edit إلى الرابط",fName:"الاسم",fPhone:"الجوال (10 خانات)",fOrg:"الجهة (اختياري)",fOrgDefault:"إضافة يدوية",fWomen:"داعية للنساء",fLangs:"اللغات (اختر واحدة فأكثر)",fSave:"حفظ",eName:"اكتب الاسم",ePhone:"الرقم يجب أن يكون 10 خانات ويبدأ بـ 0",eDup:"هذا الرقم موجود أصلاً",eLang:"اختر لغة واحدة على الأقل",homeYear:"اختر سنة الملصق الهجرية",yearOf:" — سنة الملصق",noDate:"بلا تاريخ",stLang:"لغة",stOrg:"جهة",stWomen:"داعية",stFlag:"تنبيه",resTitle:"مواد دعوية",resLink:"مواد دعوية وكتب ومواقع ›",
      resPhones:"أرقام موارد",resSites:"مواقع",resNamed:"كتب ومواد أخرى",
      resNote:"الكتب والمواقع غير المربوطة برابط تُطلب عبر «كتب وصوتيات دعوية» أعلاه.",
      admin:"لوحة القائمين",adminLink:"لوحة القائمين ›",aStaleOrg:"جهات آخر ملصق لها 1447هـ",
@@ -2687,7 +2692,7 @@ const T = {
  en:{title:"Dawah Contacts Directory",tag:"Reach a preacher in your language",
      search:"Search by language, name or number",searchIn:l=>"Search within "+l,
      home:"Choose a language",homeCity:"Choose a city",homeReg:"Choose a region",citiesWord:"cities",homeCont:"Choose a continent",
-     tabNat:"Nationalities",tabCity:"Regions",tabOrg:"Societies",tabYear:"Updates",orgCount:n=>n+" societies",pageOf:(a,b,t)=>"Page "+a+" of "+b+" · "+t+" records",settings:"Settings",su_navSend:"Send to us",su_sendSub:"Report a number · Add numbers · Request an update",su_sendTitle:"Send to us",su_sendLead:"Numbers are not added directly. Your message reaches us on WhatsApp, we review it, then it appears in the directory.",su_sAdd:"Add a number",su_sAddSub:"New numbers from a poster or a society",su_sRep:"Report a number",su_sRepSub:"Unreachable, wrong, or the owner changed",su_sUpd:"Request an update",su_sUpdSub:"A change in language, society or name",su_sendNote:"The clearer the details, the faster we can enter them. If you have the poster, send the picture — it is more accurate.",su_mAdd:"Add a number to the Dawah Contacts Directory\n\nName:\nNumber:\nLanguage(s):\nSociety:\nCity:\nType (preacher / translator / society):",su_mRep:"Report a number in the Dawah Contacts Directory\n\nName:\nNumber:\nIssue (unreachable / wrong / owner changed):",su_mUpd:"Update request for the Dawah Contacts Directory\n\nName:\nNumber:\nRequested change:",tabCh:"Channels",chT:"Dawah channels in world languages",chLead:"Telegram channels introducing Islam — pick the language of the person you want to reach.",orbHint:"Tap a name to bring it to the centre · the centre opens the site",badgeNew:"new",abT0:"Merit",abTz:"Reminder",h2T:"You need only connect them",h2L:"No deep knowledge, no eloquence — just link them to someone who speaks their language.",h3T:"The directory in brief",h3L:"Preachers and interpreters in Saudi Arabia who speak the languages of expatriate communities, organised by nationality and city.",h4T:"It is in your hands",h4L:"A few simple steps to reach anyone — then pass it on.",endT:"Be the reason",endP:"Send it to those around you — a colleague at work, your imam, your groups. Whoever guides to it has a reward like the one who benefits.",endBtn:"Send the directory to someone",abT3b:"Using it",dwH:"The best thing to spend a life on",dwLede:"Nothing you do leaves a deeper mark than being the reason someone finds guidance.",aya1:"And who is better in speech than one who invites to Allah and does righteousness and says: indeed, I am of the Muslims.",aya1s:"Fussilat 33",aya2:"Invite to the way of your Lord with wisdom and good instruction, and argue with them in a way that is best.",aya2s:"An-Nahl 125",hd1:"By Allah, that Allah guides one man through you is better for you than red camels.",hd1s:"Bukhari and Muslim — narrated by Sahl ibn Sa‘d",hd2:"Whoever guides someone to good has a reward like the one who does it.",hd2s:"Muslim — narrated by Abu Mas‘ud al-Ansari",dwP1:"Around you are millions of expatriate workers. Many have never in their whole lives met someone who spoke to them about Islam in their own language.",dwP2:"It needs no deep knowledge and no eloquence — it is enough to <b>connect them with someone who speaks their language</b>. You guided to good, and you have a reward like the doer.",dwP3:"This directory is that connection: pick their nationality, find someone who speaks to them, then call or send the number in one tap.",resPh:"Numbers",resSi:"Websites",resBk:"Books & media",orgWhats:"WhatsApp",orgCall:"Call",wayLang:"Languages",langsHead:"Choose a language",langOf:"preachers and interpreters in this language",sThemeH:"Saved on this device",shT:"Share the directory",shS:"Send it to a colleague or friend on WhatsApp",shMsg:"Dawah Contacts Directory — preachers and interpreters in Saudi Arabia who speak the languages of expatriate communities.\n\nPick their nationality, find someone who speaks to them, and call in one tap.\n\n",sStats:"The directory in numbers",stDaee:"preachers",stLang:"languages",stNat:"nationalities",stCity:"cities",sVerH:"Updates automatically when a new version is published",sBuild:"App build",sBuildH:"Build id — confirms the upload landed",sEditOpen:"Add, edit, import and export",sEditHint2:"Maintainer tools open by adding ?edit to the link.",waqf1:"This work is an endowment (waqf) in the service of calling to Allah.",waqf2:"We ask Allah to accept it sincerely for His noble countenance, to bring benefit through it, and to forgive all who share in it.",tabLook:"Appearance",tabView:"Display",tabInfo:"Info",abT1:"What",abT2:"Purpose",abT3:"How to use",abT4:"Updates",admT1:"Records",admT2:"Build",admT3:"Import",admT4:"Export",bldT:"Build a whole region",bldH:"Region → city → preachers. Nationality is derived from language.",bs1:"Region",bs2:"City",bs3:"Preachers",bNewReg:"+ New region",bNewCity:"+ New city",bRegAr:"Region name (Arabic)",bRegEn:"Region name (English)",bCityAr:"City name (Arabic)",bCityEn:"City name (English)",bCreate:"Create",bNext:"Next",bBack:"Back",bFinish:"Finish",bAddOne:"Add a preacher",bIn:"in",bCount:"preachers added",bNatOf:"Derived nationalities",bNoLang:"Pick at least one language",bDone:"Done. Use Export to publish the update.",bEmpty:"No cities added yet",nlT:"New language or nationality",nlH:"If a preacher's language or nationality is missing, add it once here and it appears in every form afterwards.",nlLang:"New language",nlNat:"New nationality",nlLangAr:"Language name (Arabic)",nlLangEn:"Language name (English)",nlGlyph:"A word in the language's script (optional)",nlNatAr:"Country name (Arabic)",nlNatEn:"Country name (English)",nlPickLang:"Languages of this nationality (pick one or more)",nlAdd:"Add",nlOkL:"Language added",nlOkN:"Nationality added",share:"Send",shareOne:"Send this number",select:"Select",selDone:"Done",selCount:"selected",selSend:"Send",selClear:"Clear",shareHead:"Dawah interpreters",shareFoot:"From the Dawah Contacts Directory",resTitle2:"Dawah resources",resPhones2:"Numbers to request materials",resSites2:"Introductory websites",resNamed2:"Available books & materials",admTitle:"Control panel",admHint:"Changes are saved on this device and never touch the source file until you export.",admTotal:"Total",admAdded:"added",admDeleted:"removed",admAdd:"Add a preacher",admEditT:"Edit records",admEditH:"Search by name or number, then edit or remove.",admLocal:"Edits and removals stay on this device until you export and upload the file. Reinstalling the app before that loses them.",admFind:"Search records",srcAll:"All",srcP:"Our posters",srcU:"1448 update",srcB:"Both",srcLbl:"Source",admEdit:"Edit",admDel:"Remove",admUndo:"Undo",admImpT:"Import a batch",admImpH:"A JSON file from another maintainer or a new poster. Merged by number: new numbers are added, existing ones updated, conflicts flagged never guessed.",admExpT:"Export & publish",admExpH:"Downloads daleel-data.json ready to upload over the old one.",noteT:"What was added in this update?",noteH:"Shown to people in the update notice",admExp:"Export updated file",impNew:"new",impUpd:"updated",impSame:"unchanged",impBad:"rejected",impConf:"conflicting, flagged",impErr:"Could not read the file",fSaveEdit:"Save changes",fCity:"City (optional)",navDir:"Directory",navAbout:"About",navSet:"Settings",sLang:"Interface language",sAbout:"About this directory",sVer:"Data version",sWays:"Other ways to browse",instT:"Install the app",instS:"Opens from your home screen and works offline",instDone:"Installed on this device",instNow:"Install",instIosT:"Install on iPhone",instMacT:"Install on Mac",instMac:"In Safari, open the Share menu and choose “Add to Dock”.",instNoMac:"Not installed — tap to see how to install on Mac",instOtherT:"Installing is not supported in this browser",instOther:"Open the directory in Chrome or Edge to get an install button. You can bookmark the link either way.",instNoOther:"Not installed — tap to see how",instIos:"Tap the Share button in Safari, then choose “Add to Home Screen”.",instLater:"Later",instBan:"Add the directory to your home screen",instDoneBtn:"Got it",instYes:"Installed",instNo:"Not installed",instYesS:"The directory is installed on this device and works offline",instNoS:"Not installed — tap to add it to your home screen",instNoIos:"Not installed — tap to see how to install on iPhone",aboutSub:"The project and its message",sAboutSub:"What it is and how to use it",wayReg:"Regions",wayRegS:"Cities near you",wayOrg:"Societies",wayOrgS:"Societies & dawah offices",wayYear:"Poster year",wayYearS:"Latest updates",wayRes:"Resources",wayResS:"Books, sites & numbers",sMain:"App",sTheme:"Appearance",sPerPage:"Cards per page",sAuto:"Auto",sAutoHint:n=>"Auto currently picks "+n+" for your screen width",sEdit:"Maintainer tools",sAdd:"Add a preacher",sEditHint:"Add ?edit to the URL to open maintainer tools",fName:"Name",fPhone:"Mobile (10 digits)",fOrg:"Society (optional)",fOrgDefault:"Manually added",fWomen:"Serves women",fLangs:"Languages (pick one or more)",fSave:"Save",eName:"Enter a name",ePhone:"Number must be 10 digits starting with 0",eDup:"This number already exists",eLang:"Pick at least one language",homeYear:"Choose the poster's Hijri year",yearOf:" \u2014 poster year (AH)",noDate:"No date",stLang:"languages",stOrg:"societies",stWomen:"women",stFlag:"flagged",resTitle:"Dawah resources",resLink:"Resources, books & sites \u203a",
+     tabNat:"Nationalities",tabCity:"Regions",tabOrg:"Societies",tabYear:"Updates",orgCount:n=>n+" societies",pageOf:(a,b,t)=>"Page "+a+" of "+b+" · "+t+" records",settings:"Settings",su_navSend:"Send to us",su_sendSub:"Report a number · Add numbers · Request an update",su_sendTitle:"Send to us",su_sendLead:"Numbers are not added directly. Your message reaches us on WhatsApp, we review it, then it appears in the directory.",su_sAdd:"Add a number",su_sAddSub:"New numbers from a poster or a society",su_sRep:"Report a number",su_sRepSub:"Unreachable, wrong, or the owner changed",su_sUpd:"Request an update",su_sUpdSub:"A change in language, society or name",su_sendNote:"The clearer the details, the faster we can enter them. If you have the poster, send the picture — it is more accurate.",su_mAdd:"Add a number to the Dawah Contacts Directory\n\nName:\nNumber:\nLanguage(s):\nSociety:\nCity:\nType (preacher / translator / society):",su_mRep:"Report a number in the Dawah Contacts Directory\n\nName:\nNumber:\nIssue (unreachable / wrong / owner changed):",su_mUpd:"Update request for the Dawah Contacts Directory\n\nName:\nNumber:\nRequested change:",tabCh:"Channels",chT:"Dawah channels in world languages",chLead:"Telegram channels introducing Islam — pick the language of the person you want to reach.",orbHint:"Tap a name to bring it to the centre · the centre opens the site",badgeNew:"new",abT0:"Merit",abTz:"Reminder",h2T:"You need only connect them",h2L:"No deep knowledge, no eloquence — just link them to someone who speaks their language.",h3T:"The directory in brief",h3L:"Preachers and interpreters in Saudi Arabia who speak the languages of expatriate communities, organised by nationality and city.",h4T:"It is in your hands",h4L:"A few simple steps to reach anyone — then pass it on.",endT:"Be the reason",endP:"Send it to those around you — a colleague at work, your imam, your groups. Whoever guides to it has a reward like the one who benefits.",endBtn:"Send the directory to someone",abT3b:"Using it",dwH:"The best thing to spend a life on",dwLede:"Nothing you do leaves a deeper mark than being the reason someone finds guidance.",aya1:"And who is better in speech than one who invites to Allah and does righteousness and says: indeed, I am of the Muslims.",aya1s:"Fussilat 33",aya2:"Invite to the way of your Lord with wisdom and good instruction, and argue with them in a way that is best.",aya2s:"An-Nahl 125",hd1:"By Allah, that Allah guides one man through you is better for you than red camels.",hd1s:"Bukhari and Muslim — narrated by Sahl ibn Sa‘d",hd2:"Whoever guides someone to good has a reward like the one who does it.",hd2s:"Muslim — narrated by Abu Mas‘ud al-Ansari",dwP1:"Around you are millions of expatriate workers. Many have never in their whole lives met someone who spoke to them about Islam in their own language.",dwP2:"It needs no deep knowledge and no eloquence — it is enough to <b>connect them with someone who speaks their language</b>. You guided to good, and you have a reward like the doer.",dwP3:"This directory is that connection: pick their nationality, find someone who speaks to them, then call or send the number in one tap.",resPh:"Numbers",resSi:"Websites",resBk:"Books & media",orgWhats:"WhatsApp",orgCall:"Call",wayLang:"Languages",langsHead:"Choose a language",langOf:"preachers and interpreters in this language",sThemeH:"Saved on this device",shT:"Share the directory",shS:"Send it to a colleague or friend on WhatsApp",shMsg:"Dawah Contacts Directory — preachers and interpreters in Saudi Arabia who speak the languages of expatriate communities.\n\nPick their nationality, find someone who speaks to them, and call in one tap.\n\n",sStats:"The directory in numbers",stDaee:"preachers",stLang:"languages",stNat:"nationalities",stCity:"cities",sVerH:"Updates automatically when a new version is published",sBuild:"App build",sBuildH:"Build id — confirms the upload landed",sEditOpen:"Add, edit, import and export",sEditHint2:"Maintainer tools open by adding ?edit to the link.",waqf1:"This work is an endowment (waqf) in the service of calling to Allah.",waqf2:"We ask Allah to accept it sincerely for His noble countenance, to bring benefit through it, and to forgive all who share in it.",tabLook:"Appearance",tabView:"Display",tabInfo:"Info",abT1:"What",abT2:"Purpose",abT3:"How to use",abT4:"Updates",admT1:"Records",admT2:"Build",admT3:"Import",admT4:"Export",bldT:"Build a whole region",bldH:"Region → city → preachers. Nationality is derived from language.",bs1:"Region",bs2:"City",bs3:"Preachers",bNewReg:"+ New region",bNewCity:"+ New city",bRegAr:"Region name (Arabic)",bRegEn:"Region name (English)",bCityAr:"City name (Arabic)",bCityEn:"City name (English)",bCreate:"Create",bNext:"Next",bBack:"Back",bFinish:"Finish",bAddOne:"Add a preacher",bIn:"in",bCount:"preachers added",bNatOf:"Derived nationalities",bNoLang:"Pick at least one language",bDone:"Done. Use Export to publish the update.",bEmpty:"No cities added yet",nlT:"New language or nationality",nlH:"If a preacher's language or nationality is missing, add it once here and it appears in every form afterwards.",nlLang:"New language",nlNat:"New nationality",nlLangAr:"Language name (Arabic)",nlLangEn:"Language name (English)",nlGlyph:"A word in the language's script (optional)",nlNatAr:"Country name (Arabic)",nlNatEn:"Country name (English)",nlPickLang:"Languages of this nationality (pick one or more)",nlAdd:"Add",nlOkL:"Language added",nlOkN:"Nationality added",share:"Send",shareOne:"Send this number",sc_btn:"Card",sc_card:"Send as card",sc_head:"Dawah interpreters",sc_foot:"Dawah Contacts Directory",sc_more:"and more in the directory",sc_wait:"Preparing the card…",sc_saved:"Card saved to your device",sc_fail:"Could not prepare the card",select:"Select",selDone:"Done",selCount:"selected",selSend:"Send",selClear:"Clear",shareHead:"Dawah interpreters",shareFoot:"From the Dawah Contacts Directory",resTitle2:"Dawah resources",resPhones2:"Numbers to request materials",resSites2:"Introductory websites",resNamed2:"Available books & materials",admTitle:"Control panel",admHint:"Changes are saved on this device and never touch the source file until you export.",admTotal:"Total",admAdded:"added",admDeleted:"removed",admAdd:"Add a preacher",admEditT:"Edit records",admEditH:"Search by name or number, then edit or remove.",admLocal:"Edits and removals stay on this device until you export and upload the file. Reinstalling the app before that loses them.",admFind:"Search records",srcAll:"All",srcP:"Our posters",srcU:"1448 update",srcB:"Both",srcLbl:"Source",admEdit:"Edit",admDel:"Remove",admUndo:"Undo",admImpT:"Import a batch",admImpH:"A JSON file from another maintainer or a new poster. Merged by number: new numbers are added, existing ones updated, conflicts flagged never guessed.",admExpT:"Export & publish",admExpH:"Downloads daleel-data.json ready to upload over the old one.",noteT:"What was added in this update?",noteH:"Shown to people in the update notice",admExp:"Export updated file",impNew:"new",impUpd:"updated",impSame:"unchanged",impBad:"rejected",impConf:"conflicting, flagged",impErr:"Could not read the file",fSaveEdit:"Save changes",fCity:"City (optional)",navDir:"Directory",navAbout:"About",navSet:"Settings",sLang:"Interface language",sAbout:"About this directory",sVer:"Data version",sWays:"Other ways to browse",instT:"Install the app",instS:"Opens from your home screen and works offline",instDone:"Installed on this device",instNow:"Install",instIosT:"Install on iPhone",instMacT:"Install on Mac",instMac:"In Safari, open the Share menu and choose “Add to Dock”.",instNoMac:"Not installed — tap to see how to install on Mac",instOtherT:"Installing is not supported in this browser",instOther:"Open the directory in Chrome or Edge to get an install button. You can bookmark the link either way.",instNoOther:"Not installed — tap to see how",instIos:"Tap the Share button in Safari, then choose “Add to Home Screen”.",instLater:"Later",instBan:"Add the directory to your home screen",instDoneBtn:"Got it",instYes:"Installed",instNo:"Not installed",instYesS:"The directory is installed on this device and works offline",instNoS:"Not installed — tap to add it to your home screen",instNoIos:"Not installed — tap to see how to install on iPhone",aboutSub:"The project and its message",sAboutSub:"What it is and how to use it",wayReg:"Regions",wayRegS:"Cities near you",wayOrg:"Societies",wayOrgS:"Societies & dawah offices",wayYear:"Poster year",wayYearS:"Latest updates",wayRes:"Resources",wayResS:"Books, sites & numbers",sMain:"App",sTheme:"Appearance",sPerPage:"Cards per page",sAuto:"Auto",sAutoHint:n=>"Auto currently picks "+n+" for your screen width",sEdit:"Maintainer tools",sAdd:"Add a preacher",sEditHint:"Add ?edit to the URL to open maintainer tools",fName:"Name",fPhone:"Mobile (10 digits)",fOrg:"Society (optional)",fOrgDefault:"Manually added",fWomen:"Serves women",fLangs:"Languages (pick one or more)",fSave:"Save",eName:"Enter a name",ePhone:"Number must be 10 digits starting with 0",eDup:"This number already exists",eLang:"Pick at least one language",homeYear:"Choose the poster's Hijri year",yearOf:" \u2014 poster year (AH)",noDate:"No date",stLang:"languages",stOrg:"societies",stWomen:"women",stFlag:"flagged",resTitle:"Dawah resources",resLink:"Resources, books & sites \u203a",
      resPhones:"Resource numbers",resSites:"Websites",resNamed:"Books & other materials",
      resNote:"Items without a link can be requested through the books & audio number above.",
      admin:"Maintainer dashboard",adminLink:"Maintainer dashboard \u203a",
@@ -3122,7 +3127,7 @@ function render(){
         '<a class="act act-call" href="tel:'+tel(d.p)+'">'+svgCall+t.call+'</a>'+
         '<a class="act act-wa" href="https://wa.me/'+wa(d.p)+'" target="_blank" rel="noopener">'+svgWa+t.wa+'</a>'+
       '</div>'+
-      '<div class="acts" style="margin-top:9px">'+'<button class="act act-share" type="button" id="sh">'+t.shareOne+'</button>'+'<button class="act act-ghost" type="button" id="cp" data-p="'+d.p+'">'+t.copy+'</button>'+'</div>'+
+      '<div class="acts" style="margin-top:9px">'+'<button class="act act-share" type="button" id="sh">'+t.shareOne+'</button>'+'<button class="act act-card" type="button" id="shc">'+t.sc_btn+'</button>'+'<button class="act act-ghost" type="button" id="cp" data-p="'+d.p+'">'+t.copy+'</button>'+'</div>'+
       (d.alt?'<p class="alt">'+t.alt+': <a href="tel:'+tel(d.alt)+'">'+fmt(d.alt)+'</a></p>':'')+
       (line?'<div class="via"><span>'+t.via+'</span><a href="tel:'+tel(line)+'">'+fmt(line)+'</a></div>':'')+
       '<div class="foot-row">'+
@@ -3133,7 +3138,8 @@ function render(){
 
     '</article>';
     $("sh").onclick=()=>shareList([d]);
-    $("cp").onclick=async e=>{
+    $("shc").onclick=()=>shareCard([d], nameOf(d));
+  $("cp").onclick=async e=>{
       const b=e.currentTarget;
       try{ await navigator.clipboard.writeText(b.dataset.p); }
       catch{ const x=document.createElement("textarea"); x.value=b.dataset.p;
@@ -3756,6 +3762,217 @@ function shareList(list){
   openWA(shareLines(list));
 }
 
+
+/* ══════════════════════════════════════════════════════════
+   بطاقةٌ مصوَّرة تُرسل في واتساب — ١٠٨٠×١٣٥٠
+   ══════════════════════════════════════════════════════════ */
+const SC_W = 1080, SC_H = 1350, SC_MAX = 12;
+const SC_FONT = '"IBM Plex Sans Arabic",system-ui,sans-serif';
+
+/* ألوانُ البطاقة ثابتةٌ لا تتبع لوحةَ المستخدم: الصورةُ تخرج من
+   التطبيق إلى الناس، فينبغي أن تُعرف بهويّةٍ واحدة مهما كانت
+   اللوحة التي يستعملها المُرسِل. */
+const SC_C = { bg:"#EDE3CE", ink:"#2A2013", dim:"#5C4B33",
+               jade:"#0F5F52", gold:"#B8905A", card:"#F7F1E3" };
+
+async function scFonts(){
+  try{
+    await Promise.all([64,40,34,28,24].map(s =>
+      document.fonts.load(s + 'px ' + SC_FONT)));
+    await document.fonts.ready;
+  }catch(e){}
+}
+
+function scClip(ctx, s, max){
+  if(ctx.measureText(s).width <= max) return s;
+  let t = s;
+  while(t.length > 1 && ctx.measureText(t + "…").width > max) t = t.slice(0, -1);
+  return t + "…";
+}
+
+/* الرقمُ يُرسم معزولاً بـltr وإلا انقلبت خاناتُه في سياقٍ عربي */
+function scNum(ctx, s, x, y){
+  const d = ctx.direction, a = ctx.textAlign;
+  ctx.direction = "ltr"; ctx.textAlign = "left";
+  ctx.fillText(s, x, y);
+  ctx.direction = d; ctx.textAlign = a;
+}
+
+async function scDraw(list, title){
+  await scFonts();
+  const rtl = ui === "ar", t = T[ui];
+  const cv = document.createElement("canvas");
+  cv.width = SC_W; cv.height = SC_H;
+  const c = cv.getContext("2d");
+  c.textBaseline = "alphabetic";
+
+  const PAD = 72;
+  const X  = rtl ? SC_W - PAD : PAD;         /* حافّةُ النصّ */
+  const XI = rtl ? PAD : SC_W - PAD;         /* الحافّةُ المقابلة */
+  const al = rtl ? "right" : "left";
+  c.direction = rtl ? "rtl" : "ltr";
+
+  c.fillStyle = SC_C.bg; c.fillRect(0, 0, SC_W, SC_H);
+
+  /* ترويسةٌ خضراء وخيطٌ ذهبيّ تحتها */
+  c.fillStyle = SC_C.jade; c.fillRect(0, 0, SC_W, 232);
+  c.fillStyle = SC_C.gold; c.fillRect(0, 232, SC_W, 7);
+
+  c.textAlign = al;
+  c.fillStyle = "#EFE4CB"; c.font = "500 30px " + SC_FONT;
+  c.fillText(t.sc_foot, X, 96);
+  c.fillStyle = "#FFFFFF"; c.font = "600 58px " + SC_FONT;
+  c.fillText(scClip(c, title, SC_W - PAD * 2), X, 176);
+
+  /* ── بطاقةُ رقمٍ واحد ──────────────────────────────────────
+     الصفُّ الصغير وسطَ بطاقةٍ ارتفاعُها ألفٌ وثلاثمئة يترك تسعةَ
+     أعشارها فراغاً، ويكرّر الاسمَ مرّتين: في الترويسة وفي الصفّ.
+     فللواحد وجهٌ خاصّ: اسمُه كبيرٌ في الوسط، ورقمُه تحته أكبر،
+     وجمعيّتُه تحتهما — بطاقةُ تعريفٍ لا سطرٌ في قائمة. */
+  if(list.length === 1){
+    const d = list[0];
+    const org = (orgsOf(d) || [])[0] || "";
+    const bx = PAD, bw = SC_W - PAD * 2, by0 = 330, bh = SC_H - by0 - 150;
+    c.fillStyle = SC_C.card;
+    if(c.roundRect){ c.beginPath(); c.roundRect(bx, by0, bw, bh, 30); c.fill(); }
+    else c.fillRect(bx, by0, bw, bh);
+    c.fillStyle = SC_C.gold; c.fillRect(bx, by0, bw, 8);
+
+    const mid = SC_W / 2;
+    c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
+    c.fillStyle = SC_C.ink; c.font = "600 76px " + SC_FONT;
+    c.fillText(scClip(c, nameOf(d), bw - 90), mid, by0 + bh * 0.30);
+
+    c.fillStyle = SC_C.gold;
+    c.fillRect(mid - 70, by0 + bh * 0.38, 140, 4);
+
+    c.fillStyle = SC_C.jade; c.font = "600 82px " + SC_FONT;
+    const w = c.measureText(fmt(d.p)).width;
+    scNum(c, fmt(d.p), mid - w / 2, by0 + bh * 0.58);
+
+    if(org){
+      c.fillStyle = SC_C.dim; c.font = "400 34px " + SC_FONT;
+      c.textAlign = "center";
+      c.fillText(scClip(c, org, bw - 90), mid, by0 + bh * 0.78);
+    }
+    c.fillStyle = SC_C.jade; c.fillRect(0, SC_H - 76, SC_W, 76);
+    c.fillStyle = "#EFE4CB"; c.font = "500 28px " + SC_FONT;
+    const u1 = (SHARE_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+    c.textAlign = "center"; c.direction = "ltr";
+    c.fillText(u1, SC_W / 2, SC_H - 28);
+    return new Promise(res => cv.toBlob(res, "image/png"));
+  }
+
+  const rows = list.slice(0, SC_MAX);
+  const rest = list.length - rows.length;
+  const top = 290, bot = SC_H - 150;
+  const h = Math.min(150, Math.floor((bot - top) / Math.max(rows.length, 1)) - 10);
+  const fName = Math.max(28, Math.min(42, Math.round(h * 0.30)));
+  const fMeta = Math.max(20, Math.round(fName * 0.60));
+  /* **تُوسَّط الأسطرُ رأسياً.** بطاقةُ ثلاثةِ أرقامٍ كانت تُلصق في
+     أعلى الصورة ويبقى ثلثاها فراغاً — ومن أرسلها ظنّ أن شيئاً سقط. */
+  const block = rows.length * h + (rows.length - 1) * 10;
+  const y0 = top + Math.max(0, Math.floor((bot - top - block) / 2));
+
+  rows.forEach((d, i) => {
+    const y = y0 + i * (h + 10);
+    c.fillStyle = SC_C.card;
+    if(c.roundRect){ c.beginPath(); c.roundRect(PAD, y, SC_W - PAD * 2, h, 22); c.fill(); }
+    else c.fillRect(PAD, y, SC_W - PAD * 2, h);
+    c.fillStyle = SC_C.gold;
+    c.fillRect(rtl ? SC_W - PAD - 7 : PAD, y, 7, h);
+
+    const pad = 34, wide = SC_W - PAD * 2 - pad * 2;
+    const tx = rtl ? X - pad : X + pad;
+    /* الجمعيةُ سطرٌ ثانٍ حين يتّسع الصفّ: اللغةُ يدلّ عليها العنوان
+       غالباً، أما الجهةُ فهي مَن يقف خلف الرقم — وهي ما يسأل عنه
+       من يتلقّى البطاقة. */
+    const org = (orgsOf(d) || [])[0] || "";
+    /* إن كانت لغتُه الوحيدةُ هي عنوانَ البطاقة فذكرُها تحت الاسم
+       تكرار: يُرفع السطرُ وتحلّ الجهةُ محلَّه. */
+    let langs = d.l.map(k => (L[k] || {})[ui] || k).join(" · ");
+    let sub = langs, extra = org;
+    if(langs === title){ sub = org; extra = ""; }
+    const two = h >= 126 && !!extra && !!sub;
+    /* **الأسطرُ تُرصّ بمقاساتها لا بنِسَبٍ من ارتفاع الصفّ.**
+       كانت النِّسَب (0.36 · 0.60 · 0.84) تصلح للصفّ الواسع، فإذا
+       ضاق — اثنا عشر صفّاً في بطاقةٍ واحدة — تراكب الاسمُ واللغة.
+       فتُقاس الأسطرُ أوّلاً ثم تُوسَّط كتلتُها، فلا تتلامس مهما ضاق. */
+    const ln = [[nameOf(d), fName, "600", SC_C.ink, 0.62]];
+    if(sub)        ln.push([sub,   fMeta, "400", SC_C.dim,  0.60]);
+    if(two)        ln.push([extra, Math.round(fMeta * 0.92), "500", SC_C.gold, 0.62]);
+    const gap = Math.round(fMeta * 0.45);
+    const tall = ln.reduce((a, l) => a + l[1], 0) + gap * (ln.length - 1);
+    let by = y + Math.round((h - tall) / 2) + ln[0][1];
+    c.textAlign = al;
+    ln.forEach((l, k) => {
+      c.fillStyle = l[3]; c.font = l[2] + " " + l[1] + "px " + SC_FONT;
+      c.fillText(scClip(c, l[0], wide * l[4]), tx, by);
+      if(ln[k + 1]) by += gap + ln[k + 1][1];
+    });
+
+    c.fillStyle = SC_C.jade; c.font = "600 " + Math.round(fName * 0.92) + "px " + SC_FONT;
+    const nx = rtl ? XI + pad : XI - pad - c.measureText(fmt(d.p)).width;
+    scNum(c, fmt(d.p), nx, y + h * 0.58);
+  });
+
+  c.textAlign = al; c.direction = rtl ? "rtl" : "ltr";
+  if(rest > 0){
+    c.fillStyle = SC_C.dim; c.font = "400 26px " + SC_FONT;
+    c.fillText(rest + " " + t.sc_more, X, SC_H - 112);
+  }
+  c.fillStyle = SC_C.jade; c.fillRect(0, SC_H - 76, SC_W, 76);
+  c.fillStyle = "#EFE4CB"; c.font = "500 28px " + SC_FONT;
+  const u = (SHARE_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  c.textAlign = "center"; c.direction = "ltr";
+  c.fillText(u, SC_W / 2, SC_H - 28);
+
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+
+async function shareCard(list, title){
+  const t = T[ui];
+  if(!list || !list.length) return;
+  toast(t.sc_wait);
+  let blob = null;
+  try{ blob = await scDraw(list, title || t.sc_head); }catch(e){}
+  if(!blob){ toast(t.sc_fail); openWA(shareLines(list)); return; }
+
+  const file = new File([blob], "daleel.png", { type: "image/png" });
+  try{
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], text: shareLines(list) });
+      return;
+    }
+  }catch(e){ if(e && e.name === "AbortError") return; }
+
+  /* لا مشاركةَ بالملفات: تنزل الصورةُ ويُفتح واتساب بالنصّ، فلا
+     يخرج المُرسِل بلا شيء. */
+  try{
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "daleel.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(t.sc_saved);
+  }catch(e){ toast(t.sc_fail); }
+  openWA(shareLines(list));
+}
+
+/* عنوانُ البطاقة: إن اتّفق المختارون على لغةٍ واحدة فهي العنوان،
+   وإلا فالعنوانُ العامّ. فمن أرسل دعاةَ الفيتنامية خرجت البطاقة
+   باسم اللغة لا بعنوانٍ مبهم. */
+function scTitle(list){
+  const t = T[ui];
+  if(!list.length) return t.sc_head;
+  if(list.length === 1)
+    return list[0].l.map(k => (L[k] || {})[ui] || k).join(" · ") || t.sc_head;
+  let common = null;
+  for(const k of list[0].l){
+    if(list.every(d => d.l.indexOf(k) >= 0)){ common = k; break; }
+  }
+  return common && L[common] ? L[common][ui] : t.sc_head;
+}
+
 function toast(msg){
   let el=$("toast");
   if(!el){ el=document.createElement("div"); el.id="toast"; el.className="pickbar";
@@ -3774,6 +3991,10 @@ function pickBar(){
              if(b.dataset.pk==="send"){
                shareList([...PICK].map(p=>D.find(d=>d.p===p)).filter(Boolean));
              }
+             if(b.dataset.pk==="card"){
+               const ls=[...PICK].map(p=>D.find(d=>d.p===p)).filter(Boolean);
+               shareCard(ls, scTitle(ls));
+             }
              if(b.dataset.pk==="clear"){ PICK.clear(); paintPicks(); }
              if(b.dataset.pk==="exit"){ setPicking(false); }
            }); }
@@ -3785,6 +4006,8 @@ function paintPicks(){
   el.innerHTML='<span class="pc">'+PICK.size+' '+t.selCount+'</span>'+
     '<button type="button" data-pk="clear">'+t.selClear+'</button>'+
     '<button type="button" data-pk="exit">'+t.selDone+'</button>'+
+    '<button type="button" data-pk="card"'+(PICK.size?"":" disabled")+'>'+
+      t.sc_btn+'</button>'+
     '<button type="button" class="primary" data-pk="send"'+(PICK.size?"":" disabled")+'>'+
       t.selSend+'</button>';
   document.querySelectorAll(".pcard[data-i]").forEach(c=>{
