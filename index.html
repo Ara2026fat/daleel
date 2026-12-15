@@ -2560,8 +2560,8 @@ html[data-theme="ink"]{
 const DALEEL_MODE = "site";
 const DATA_URL    = "daleel-data.json";
 const VERSION_URL = DATA_URL;
-const BUILT_V     = "459-550f4c83a5";
-const BUILD_ID    = "dc17082df5";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
+const BUILT_V     = "459-f61168db55";
+const BUILD_ID    = "1d21aeda87";   /* بصمة الواجهة: يُعرف بها أن الرفع وصل */   /* نسخة البيانات المرافقة لهذا البناء */
 
 /* تُربط في bindData() — كانت const قبل الفصل */
 let DATA=null, L=null, D=null, ORGS=null, COUNT=null, KEYS=[];
@@ -3762,25 +3762,58 @@ function shareList(list){
   openWA(shareLines(list));
 }
 
+const SC_MARK_SVG = "<svg viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\"><g><path fill=\"#F0C070\" d=\"M120 22 C156 22 186 52 186 88 C186 119 151 149 120 182 C89 149 54 119 54 88 C54 52 84 22 120 22 Z\"/><circle cx=\"120\" cy=\"86\" r=\"46\" fill=\"#08303A\"/><ellipse cx=\"120\" cy=\"86.0\" rx=\"46.0\" ry=\"15.6\" fill=\"none\" stroke=\"#FFF3DC\" stroke-width=\"3.6\"/><ellipse cx=\"120\" cy=\"86\" rx=\"46.0\" ry=\"46\" fill=\"none\" stroke=\"#FFF3DC\" stroke-width=\"3.6\"/><ellipse cx=\"120\" cy=\"86\" rx=\"20.7\" ry=\"46\" fill=\"none\" stroke=\"#FFF3DC\" stroke-width=\"3.6\"/><circle cx=\"120\" cy=\"86\" r=\"46\" fill=\"none\" stroke=\"#F0C070\" stroke-width=\"4\"/><path fill=\"#C79A47\" d=\"M120 192 Q65.0 180.0 20 152 L20 168 Q65.0 196.0 120 208 Z\"/><path fill=\"#FFF3DC\" d=\"M120 204 Q69.4 192.0 28 172 L28 185 Q69.4 205.0 120 217 Z\"/><path fill=\"#F0C070\" d=\"M120 215 Q73.8 203.0 36 191 L36 202 Q73.8 214.0 120 226 Z\"/><path fill=\"#C79A47\" d=\"M120 192 Q175.0 180.0 220 152 L220 168 Q175.0 196.0 120 208 Z\"/><path fill=\"#FFF3DC\" d=\"M120 204 Q170.6 192.0 212 172 L212 185 Q170.6 205.0 120 217 Z\"/><path fill=\"#F0C070\" d=\"M120 215 Q166.2 203.0 204 191 L204 202 Q166.2 214.0 120 226 Z\"/></g></svg>";
 
 /* ══════════════════════════════════════════════════════════
-   بطاقةٌ مصوَّرة تُرسل في واتساب — ١٠٨٠×١٣٥٠
+   بطاقةٌ مصوَّرة ١٠٨٠×١٣٥٠ — بهوية الدليل
+
+   **لماذا أُعيد تصميمها.** خرجت أوّلَ مرّةٍ شريطاً أخضرَ وصفوفاً
+   بيضاء: وظيفيةً لا جميلة. والبطاقةُ تُنشر بين الناس وتُقارن بملصقات
+   الجمعيات — وتلك مزخرفةٌ مؤطَّرة. فالعاديُّ فيها ليس حياداً بل
+   ضَعفٌ يصرف عنها.
+
+   فأُعيدت على أربعة أسس:
+   ١) **عمقٌ لا سطح** — تدرّجٌ زمرّديٌّ غائر وهالتا ضوءٍ لا لونٌ مصمت.
+   ٢) **زخرفةٌ هندسية** — شبكةُ نجومٍ ثمانيةٍ بخفوتٍ شديد، فتُحسّ
+      ولا تُقرأ. وهي زخرفةُ الكتاب والمسجد، أليقُ بالباب من التجريد.
+   ٣) **إطارٌ ذهبيّ مزدوج** بمعيّناتٍ في زواياه — هو ما يُحيل الصورةَ
+      من لقطةٍ إلى بطاقة.
+   ٤) **علامةُ الدليل نفسُها** في الصدر — لا حرفٌ ولا شكلٌ مُختلَق:
+      الكرةُ في الدبّوس فوق الكتاب، مرسومةً متجهةً كما في التطبيق،
+      فتُعرف البطاقةُ من بعيد.
    ══════════════════════════════════════════════════════════ */
-const SC_W = 1080, SC_H = 1350, SC_MAX = 12;
+const SC_W = 1080, SC_H = 1350, SC_MAX = 9;
 const SC_FONT = '"IBM Plex Sans Arabic",system-ui,sans-serif';
 
-/* ألوانُ البطاقة ثابتةٌ لا تتبع لوحةَ المستخدم: الصورةُ تخرج من
-   التطبيق إلى الناس، فينبغي أن تُعرف بهويّةٍ واحدة مهما كانت
-   اللوحة التي يستعملها المُرسِل. */
-const SC_C = { bg:"#EDE3CE", ink:"#2A2013", dim:"#5C4B33",
-               jade:"#0F5F52", gold:"#B8905A", card:"#F7F1E3" };
+/* ألوانُ البطاقة ثابتةٌ لا تتبع لوحةَ المُرسِل: الصورةُ تخرج إلى
+   الناس، فتُعرف بهويّةٍ واحدة مهما كانت لوحةُ من أرسلها. */
+const SC_C = {
+  d1:"#0A2F33", d2:"#0C4038", d3:"#061A1E",   /* عمقُ الخلفية */
+  gold:"#F0C070", goldD:"#C79A47",
+  cream:"#FFF3DC", dim:"rgba(255,243,220,.62)",
+  panel:"rgba(255,243,220,.07)", panelE:"rgba(240,192,112,.26)"
+};
 
 async function scFonts(){
   try{
-    await Promise.all([64,40,34,28,24].map(s =>
-      document.fonts.load(s + 'px ' + SC_FONT)));
+    await Promise.all([86,64,52,42,34,28,24].map(s =>
+      document.fonts.load("600 " + s + "px " + SC_FONT)));
     await document.fonts.ready;
   }catch(e){}
+}
+
+let _scMark = null;
+function scMark(){
+  if(_scMark) return _scMark;
+  _scMark = new Promise(res => {
+    try{
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => res(null);
+      im.src = "data:image/svg+xml;base64," + btoa(SC_MARK_SVG);
+    }catch(e){ res(null); }
+  });
+  return _scMark;
 }
 
 function scClip(ctx, s, max){
@@ -3798,6 +3831,115 @@ function scNum(ctx, s, x, y){
   ctx.direction = d; ctx.textAlign = a;
 }
 
+function scRound(c, x, y, w, h, r){
+  if(c.roundRect){ c.beginPath(); c.roundRect(x, y, w, h, r); return; }
+  c.beginPath();
+  c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+
+/* ── نجمةٌ ثمانية: مربّعان متقاطعان بزاوية ٤٥ — وحدةُ الزخرفة ── */
+function scStar(c, cx, cy, r){
+  for(let k = 0; k < 2; k++){
+    c.beginPath();
+    for(let i = 0; i < 4; i++){
+      const a = k * Math.PI / 4 + i * Math.PI / 2;
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.closePath(); c.stroke();
+  }
+}
+
+function scPattern(c){
+  c.save();
+  c.strokeStyle = "rgba(240,192,112,.055)";
+  c.lineWidth = 2;
+  const step = 150, r = 54;
+  for(let y = -step; y < SC_H + step; y += step)
+    for(let x = -step, k = 0; x < SC_W + step; x += step, k++)
+      scStar(c, x + ((y / step) % 2 ? step / 2 : 0), y, r);
+  c.restore();
+}
+
+/* ── الإطار الذهبيّ المزدوج بمعيّنات الزوايا ── */
+function scFrame(c){
+  const m = 34;
+  c.strokeStyle = SC_C.goldD; c.lineWidth = 3;
+  scRound(c, m, m, SC_W - m * 2, SC_H - m * 2, 26); c.stroke();
+  c.strokeStyle = "rgba(240,192,112,.40)"; c.lineWidth = 1.5;
+  scRound(c, m + 11, m + 11, SC_W - (m + 11) * 2, SC_H - (m + 11) * 2, 18); c.stroke();
+  c.fillStyle = SC_C.gold;
+  [[m, m], [SC_W - m, m], [m, SC_H - m], [SC_W - m, SC_H - m]].forEach(([x, y]) => {
+    c.save(); c.translate(x, y); c.rotate(Math.PI / 4);
+    c.fillRect(-9, -9, 18, 18); c.restore();
+  });
+}
+
+/* ── فاصلٌ مزخرف: خيطان ومعيَّنٌ بينهما ── */
+function scDivider(c, y, half){
+  const mid = SC_W / 2;
+  c.strokeStyle = "rgba(240,192,112,.55)"; c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(mid - half, y); c.lineTo(mid - 20, y);
+  c.moveTo(mid + 20, y); c.lineTo(mid + half, y);
+  c.stroke();
+  c.fillStyle = SC_C.gold;
+  c.save(); c.translate(mid, y); c.rotate(Math.PI / 4);
+  c.fillRect(-7, -7, 14, 14); c.restore();
+}
+
+async function scBack(c){
+  const g = c.createLinearGradient(0, 0, SC_W * 0.3, SC_H);
+  g.addColorStop(0, SC_C.d1); g.addColorStop(0.45, SC_C.d2); g.addColorStop(1, SC_C.d3);
+  c.fillStyle = g; c.fillRect(0, 0, SC_W, SC_H);
+
+  const h1 = c.createRadialGradient(SC_W * 0.78, 150, 0, SC_W * 0.78, 150, 620);
+  h1.addColorStop(0, "rgba(28,160,120,.34)"); h1.addColorStop(1, "rgba(28,160,120,0)");
+  c.fillStyle = h1; c.fillRect(0, 0, SC_W, SC_H);
+  const h2 = c.createRadialGradient(SC_W * 0.12, SC_H - 120, 0, SC_W * 0.12, SC_H - 120, 560);
+  h2.addColorStop(0, "rgba(240,192,112,.12)"); h2.addColorStop(1, "rgba(240,192,112,0)");
+  c.fillStyle = h2; c.fillRect(0, 0, SC_W, SC_H);
+
+  scPattern(c);
+  scFrame(c);
+}
+
+async function scHeader(c, title, rtl){
+  const mid = SC_W / 2, t = T[ui];
+  const mk = await scMark();
+  if(mk) c.drawImage(mk, mid - 62, 74, 124, 124);
+
+  c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
+  c.fillStyle = SC_C.gold; c.font = "600 34px " + SC_FONT;
+  c.fillText(t.sc_foot, mid, 248);
+
+  /* بطاقةُ الواحد اسمُه فيها كبيرٌ في الجسم، فلا يُعاد في الترويسة
+     ولا تُعاد لغاتُه — والتكرارُ في بطاقةٍ صغيرة ثقلٌ لا تأكيد. */
+  if(title){
+    c.fillStyle = SC_C.cream; c.font = "600 64px " + SC_FONT;
+    c.fillText(scClip(c, title, SC_W - 180), mid, 338);
+    scDivider(c, 382, 220);
+  }else{
+    scDivider(c, 306, 220);
+  }
+}
+
+function scFooter(c){
+  c.save();
+  c.strokeStyle = "rgba(240,192,112,.45)"; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(150, SC_H - 118); c.lineTo(SC_W - 150, SC_H - 118); c.stroke();
+  c.fillStyle = SC_C.gold;
+  c.save(); c.translate(SC_W / 2, SC_H - 118); c.rotate(Math.PI / 4);
+  c.fillRect(-6, -6, 12, 12); c.restore();
+  const u = (SHARE_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  c.fillStyle = "rgba(255,243,220,.72)"; c.font = "500 30px " + SC_FONT;
+  c.textAlign = "center"; c.direction = "ltr";
+  c.fillText(u, SC_W / 2, SC_H - 62);
+  c.restore();
+}
+
 async function scDraw(list, title){
   await scFonts();
   const rtl = ui === "ar", t = T[ui];
@@ -3806,127 +3948,107 @@ async function scDraw(list, title){
   const c = cv.getContext("2d");
   c.textBaseline = "alphabetic";
 
-  const PAD = 72;
-  const X  = rtl ? SC_W - PAD : PAD;         /* حافّةُ النصّ */
-  const XI = rtl ? PAD : SC_W - PAD;         /* الحافّةُ المقابلة */
+  await scBack(c);
+  await scHeader(c, list.length === 1 ? "" : title, rtl);
+  scFooter(c);
+
+  const PAD = 84;
+  const X  = rtl ? SC_W - PAD : PAD;
+  const XI = rtl ? PAD : SC_W - PAD;
   const al = rtl ? "right" : "left";
-  c.direction = rtl ? "rtl" : "ltr";
+  const top = list.length === 1 ? 356 : 432;
+  let bot = SC_H - 158;
 
-  c.fillStyle = SC_C.bg; c.fillRect(0, 0, SC_W, SC_H);
-
-  /* ترويسةٌ خضراء وخيطٌ ذهبيّ تحتها */
-  c.fillStyle = SC_C.jade; c.fillRect(0, 0, SC_W, 232);
-  c.fillStyle = SC_C.gold; c.fillRect(0, 232, SC_W, 7);
-
-  c.textAlign = al;
-  c.fillStyle = "#EFE4CB"; c.font = "500 30px " + SC_FONT;
-  c.fillText(t.sc_foot, X, 96);
-  c.fillStyle = "#FFFFFF"; c.font = "600 58px " + SC_FONT;
-  c.fillText(scClip(c, title, SC_W - PAD * 2), X, 176);
-
-  /* ── بطاقةُ رقمٍ واحد ──────────────────────────────────────
-     الصفُّ الصغير وسطَ بطاقةٍ ارتفاعُها ألفٌ وثلاثمئة يترك تسعةَ
-     أعشارها فراغاً، ويكرّر الاسمَ مرّتين: في الترويسة وفي الصفّ.
-     فللواحد وجهٌ خاصّ: اسمُه كبيرٌ في الوسط، ورقمُه تحته أكبر،
-     وجمعيّتُه تحتهما — بطاقةُ تعريفٍ لا سطرٌ في قائمة. */
+  /* ── بطاقةُ رقمٍ واحد: وجهُ تعريفٍ لا سطرٌ في قائمة ── */
   if(list.length === 1){
-    const d = list[0];
-    const org = (orgsOf(d) || [])[0] || "";
-    const bx = PAD, bw = SC_W - PAD * 2, by0 = 330, bh = SC_H - by0 - 150;
-    c.fillStyle = SC_C.card;
-    if(c.roundRect){ c.beginPath(); c.roundRect(bx, by0, bw, bh, 30); c.fill(); }
-    else c.fillRect(bx, by0, bw, bh);
-    c.fillStyle = SC_C.gold; c.fillRect(bx, by0, bw, 8);
+    const d = list[0], org = (orgsOf(d) || [])[0] || "";
+    const bh = bot - top - 40, by0 = top + 20, mid = SC_W / 2;
+    c.save();
+    c.fillStyle = SC_C.panel;
+    scRound(c, PAD, by0, SC_W - PAD * 2, bh, 30); c.fill();
+    c.strokeStyle = SC_C.panelE; c.lineWidth = 2;
+    scRound(c, PAD, by0, SC_W - PAD * 2, bh, 30); c.stroke();
+    c.restore();
 
-    const mid = SC_W / 2;
     c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
-    c.fillStyle = SC_C.ink; c.font = "600 76px " + SC_FONT;
-    c.fillText(scClip(c, nameOf(d), bw - 90), mid, by0 + bh * 0.30);
+    c.fillStyle = SC_C.cream; c.font = "600 78px " + SC_FONT;
+    c.fillText(scClip(c, nameOf(d), SC_W - PAD * 2 - 90), mid, by0 + bh * 0.26);
 
-    c.fillStyle = SC_C.gold;
-    c.fillRect(mid - 70, by0 + bh * 0.38, 140, 4);
+    scDivider(c, by0 + bh * 0.36, 150);
 
-    c.fillStyle = SC_C.jade; c.font = "600 82px " + SC_FONT;
+    c.fillStyle = SC_C.gold; c.font = "600 88px " + SC_FONT;
     const w = c.measureText(fmt(d.p)).width;
-    scNum(c, fmt(d.p), mid - w / 2, by0 + bh * 0.58);
+    scNum(c, fmt(d.p), mid - w / 2, by0 + bh * 0.57);
 
+    c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
+    c.fillStyle = SC_C.dim; c.font = "400 36px " + SC_FONT;
+    c.fillText(scClip(c, d.l.map(k => (L[k] || {})[ui] || k).join(" · "),
+                      SC_W - PAD * 2 - 90), mid, by0 + bh * 0.72);
     if(org){
-      c.fillStyle = SC_C.dim; c.font = "400 34px " + SC_FONT;
-      c.textAlign = "center";
-      c.fillText(scClip(c, org, bw - 90), mid, by0 + bh * 0.78);
+      c.fillStyle = "rgba(240,192,112,.78)"; c.font = "500 32px " + SC_FONT;
+      c.fillText(scClip(c, org, SC_W - PAD * 2 - 90), mid, by0 + bh * 0.86);
     }
-    c.fillStyle = SC_C.jade; c.fillRect(0, SC_H - 76, SC_W, 76);
-    c.fillStyle = "#EFE4CB"; c.font = "500 28px " + SC_FONT;
-    const u1 = (SHARE_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-    c.textAlign = "center"; c.direction = "ltr";
-    c.fillText(u1, SC_W / 2, SC_H - 28);
     return new Promise(res => cv.toBlob(res, "image/png"));
   }
 
+  /* ── بطاقةُ عدّة أرقام ── */
   const rows = list.slice(0, SC_MAX);
   const rest = list.length - rows.length;
-  const top = 290, bot = SC_H - 150;
-  const h = Math.min(150, Math.floor((bot - top) / Math.max(rows.length, 1)) - 10);
-  const fName = Math.max(28, Math.min(42, Math.round(h * 0.30)));
-  const fMeta = Math.max(20, Math.round(fName * 0.60));
-  /* **تُوسَّط الأسطرُ رأسياً.** بطاقةُ ثلاثةِ أرقامٍ كانت تُلصق في
-     أعلى الصورة ويبقى ثلثاها فراغاً — ومن أرسلها ظنّ أن شيئاً سقط. */
-  const block = rows.length * h + (rows.length - 1) * 10;
+  /* كان سطرُ الباقين يُرسم في موضعٍ ثابت فيركب آخرَ صفٍّ حين تمتلئ
+     البطاقة. فليحجز موضعَه من المساحة قبل أن تُقسَّم الصفوف. */
+  const moreY = bot - 6;
+  if(rest > 0) bot -= 54;
+  const gapR = 14;
+  const h = Math.min(156, Math.floor((bot - top + gapR) / rows.length) - gapR);
+  const fName = Math.max(30, Math.min(44, Math.round(h * 0.30)));
+  const fMeta = Math.max(21, Math.round(fName * 0.58));
+  const block = rows.length * h + (rows.length - 1) * gapR;
   const y0 = top + Math.max(0, Math.floor((bot - top - block) / 2));
 
   rows.forEach((d, i) => {
-    const y = y0 + i * (h + 10);
-    c.fillStyle = SC_C.card;
-    if(c.roundRect){ c.beginPath(); c.roundRect(PAD, y, SC_W - PAD * 2, h, 22); c.fill(); }
-    else c.fillRect(PAD, y, SC_W - PAD * 2, h);
+    const y = y0 + i * (h + gapR);
+    c.save();
+    c.fillStyle = SC_C.panel;
+    scRound(c, PAD, y, SC_W - PAD * 2, h, 24); c.fill();
+    c.strokeStyle = SC_C.panelE; c.lineWidth = 1.6;
+    scRound(c, PAD, y, SC_W - PAD * 2, h, 24); c.stroke();
+    c.restore();
+    /* خيطٌ ذهبيّ على الحافّة الأماميّة يمسك الصفّ بصرياً */
     c.fillStyle = SC_C.gold;
-    c.fillRect(rtl ? SC_W - PAD - 7 : PAD, y, 7, h);
+    c.fillRect(rtl ? SC_W - PAD - 6 : PAD, y + 16, 6, h - 32);
 
-    const pad = 34, wide = SC_W - PAD * 2 - pad * 2;
+    const pad = 36, wide = SC_W - PAD * 2 - pad * 2;
     const tx = rtl ? X - pad : X + pad;
-    /* الجمعيةُ سطرٌ ثانٍ حين يتّسع الصفّ: اللغةُ يدلّ عليها العنوان
-       غالباً، أما الجهةُ فهي مَن يقف خلف الرقم — وهي ما يسأل عنه
-       من يتلقّى البطاقة. */
     const org = (orgsOf(d) || [])[0] || "";
-    /* إن كانت لغتُه الوحيدةُ هي عنوانَ البطاقة فذكرُها تحت الاسم
-       تكرار: يُرفع السطرُ وتحلّ الجهةُ محلَّه. */
-    let langs = d.l.map(k => (L[k] || {})[ui] || k).join(" · ");
-    let sub = langs, extra = org;
-    if(langs === title){ sub = org; extra = ""; }
-    const two = h >= 126 && !!extra && !!sub;
-    /* **الأسطرُ تُرصّ بمقاساتها لا بنِسَبٍ من ارتفاع الصفّ.**
-       كانت النِّسَب (0.36 · 0.60 · 0.84) تصلح للصفّ الواسع، فإذا
-       ضاق — اثنا عشر صفّاً في بطاقةٍ واحدة — تراكب الاسمُ واللغة.
-       فتُقاس الأسطرُ أوّلاً ثم تُوسَّط كتلتُها، فلا تتلامس مهما ضاق. */
-    const ln = [[nameOf(d), fName, "600", SC_C.ink, 0.62]];
-    if(sub)        ln.push([sub,   fMeta, "400", SC_C.dim,  0.60]);
-    if(two)        ln.push([extra, Math.round(fMeta * 0.92), "500", SC_C.gold, 0.62]);
-    const gap = Math.round(fMeta * 0.45);
-    const tall = ln.reduce((a, l) => a + l[1], 0) + gap * (ln.length - 1);
+    let sub = d.l.map(k => (L[k] || {})[ui] || k).join(" · "), extra = org;
+    if(sub === title){ sub = org; extra = ""; }
+
+    /* الأسطرُ تُرصّ بمقاساتها لا بنِسَبٍ من الارتفاع: النسبةُ تصلح
+       للصفّ الواسع وتتراكب في الضيّق. */
+    const ln = [[nameOf(d), fName, "600", SC_C.cream, 0.60]];
+    if(sub) ln.push([sub, fMeta, "400", SC_C.dim, 0.58]);
+    if(h >= 130 && extra)
+      ln.push([extra, Math.round(fMeta * 0.94), "500", "rgba(240,192,112,.76)", 0.60]);
+    const gp = Math.round(fMeta * 0.46);
+    const tall = ln.reduce((a, l) => a + l[1], 0) + gp * (ln.length - 1);
     let by = y + Math.round((h - tall) / 2) + ln[0][1];
-    c.textAlign = al;
+    c.textAlign = al; c.direction = rtl ? "rtl" : "ltr";
     ln.forEach((l, k) => {
       c.fillStyle = l[3]; c.font = l[2] + " " + l[1] + "px " + SC_FONT;
       c.fillText(scClip(c, l[0], wide * l[4]), tx, by);
-      if(ln[k + 1]) by += gap + ln[k + 1][1];
+      if(ln[k + 1]) by += gp + ln[k + 1][1];
     });
 
-    c.fillStyle = SC_C.jade; c.font = "600 " + Math.round(fName * 0.92) + "px " + SC_FONT;
+    c.fillStyle = SC_C.gold; c.font = "600 " + Math.round(fName * 0.94) + "px " + SC_FONT;
     const nx = rtl ? XI + pad : XI - pad - c.measureText(fmt(d.p)).width;
-    scNum(c, fmt(d.p), nx, y + h * 0.58);
+    scNum(c, fmt(d.p), nx, y + h * 0.60);
   });
 
-  c.textAlign = al; c.direction = rtl ? "rtl" : "ltr";
   if(rest > 0){
-    c.fillStyle = SC_C.dim; c.font = "400 26px " + SC_FONT;
-    c.fillText(rest + " " + t.sc_more, X, SC_H - 112);
+    c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr";
+    c.fillStyle = SC_C.dim; c.font = "400 28px " + SC_FONT;
+    c.fillText(rest + " " + t.sc_more, SC_W / 2, moreY);
   }
-  c.fillStyle = SC_C.jade; c.fillRect(0, SC_H - 76, SC_W, 76);
-  c.fillStyle = "#EFE4CB"; c.font = "500 28px " + SC_FONT;
-  const u = (SHARE_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  c.textAlign = "center"; c.direction = "ltr";
-  c.fillText(u, SC_W / 2, SC_H - 28);
-
   return new Promise(res => cv.toBlob(res, "image/png"));
 }
 
@@ -3960,12 +4082,13 @@ async function shareCard(list, title){
 
 /* عنوانُ البطاقة: إن اتّفق المختارون على لغةٍ واحدة فهي العنوان،
    وإلا فالعنوانُ العامّ. فمن أرسل دعاةَ الفيتنامية خرجت البطاقة
-   باسم اللغة لا بعنوانٍ مبهم. */
+   باسم اللغة لا بعنوانٍ مبهم. وللواحدِ لغاتُه، لأن اسمَه يملأ الجسم. */
 function scTitle(list){
   const t = T[ui];
   if(!list.length) return t.sc_head;
   if(list.length === 1)
-    return list[0].l.map(k => (L[k] || {})[ui] || k).join(" · ") || t.sc_head;
+    return list[0].l.map(k => (L[list[0].l[0]] ? (L[k] || {})[ui] : k) || k).join(" · ")
+           || t.sc_head;
   let common = null;
   for(const k of list[0].l){
     if(list.every(d => d.l.indexOf(k) >= 0)){ common = k; break; }
